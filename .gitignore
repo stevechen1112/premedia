@@ -1,0 +1,21 @@
+# Secrets — never commit
+.env
+.env.local
+.env.production
+*.local
+
+# Dependencies
+node_modules/
+
+# User-uploaded media (structure only in repo)
+premedia-backend/uploads/*
+!premedia-backend/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Audit artifacts (regenerated)
+premedia-backend/scripts/browser-audit-report.json

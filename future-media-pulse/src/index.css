@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 226 55% 24%;
+    --card: 0 0% 100%;
+    --card-foreground: 226 55% 24%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 226 55% 24%;
+    --primary: 226 55% 24%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 27% 96%;
+    --secondary-foreground: 226 55% 24%;
+    --muted: 220 27% 96%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 16 79% 54%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 20% 92%;
+    --input: 220 20% 92%;
+    --ring: 226 55% 24%;
+    --chart-1: 16 79% 54%;
+    --chart-2: 226 55% 24%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.25rem;
+    --font-heading: 'Noto Sans TC', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Noto Sans TC', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Inter', 'Noto Sans TC', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --pm-deep: #1B2A5E;
+    --pm-accent: #E85D2C;
+    --pm-bg: #FFFFFF;
+    --pm-bg-alt: #F5F7FA;
+    --pm-black: #0A0F1E;
+  }
+
+  .dark {
+    --background: 228 40% 6%;
+    --foreground: 0 0% 95%;
+    --card: 228 35% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 228 35% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 0 0% 95%;
+    --primary-foreground: 226 55% 24%;
+    --secondary: 228 30% 14%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 228 30% 14%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 16 79% 54%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 228 25% 18%;
+    --input: 228 25% 18%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 16 79% 54%;
+    --chart-2: 226 55% 40%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 228 40% 6%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 30% 14%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 228 25% 18%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --pm-deep: #1B2A5E;
+    --pm-accent: #E85D2C;
+    --pm-bg: #0A0F1E;
+    --pm-bg-alt: #111827;
+    --pm-black: #0A0F1E;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #c4c8d4;
+    border-radius: 2px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #9ca0ac;
+  }
+
+  .rich-content :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin-top: 1.1em;
+    margin-bottom: 1.1em;
+  }
+
+  .rich-content :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin-top: 2em;
+    margin-bottom: 0.75em;
+  }
+
+  .rich-content :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin-top: 1.25em;
+    margin-bottom: 0.5em;
+  }
+
+  .rich-content :where(ul, ol):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin-top: 1em;
+    margin-bottom: 1.25em;
+    padding-left: 1.5em;
+  }
+
+  .rich-content :where(li):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin-top: 0.35em;
+    margin-bottom: 0.35em;
+  }
+
+  .rich-content :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    margin-top: 1.5em;
+    margin-bottom: 1.5em;
+    padding-left: 1em;
+    border-left: 4px solid #e85d2c;
+    color: #4b5563;
+    font-style: normal;
+  }
+
+  /* prose 預設會在引用區塊加「」與斜體，CMS 引用僅保留左側色條 */
+  .rich-content :where(blockquote)::before,
+  .rich-content :where(blockquote)::after,
+  .rich-content :where(blockquote p:first-of-type)::before,
+  .rich-content :where(blockquote p:last-of-type)::after {
+    content: none;
+  }
+
+  .rich-content :where(p[style*="text-align: center"]):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    text-align: center;
+  }
+
+  .rich-content :where(.rich-table-scroll):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    overflow-x: auto;
+    margin: 1.25em 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rich-content :where(.rich-table-scroll table):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    width: 100%;
+    border-collapse: collapse;
+    display: table;
+  }
+
+  .rich-content :where(table):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25em 0;
+    display: table;
+  }
+
+  .rich-content :where(th, td):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    border: 1px solid #e5e7eb;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .rich-content :where(th):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    background: #f5f7fa;
+    font-weight: 700;
+    color: #1b2a5e;
+  }
+}

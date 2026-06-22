@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  user
+}
+
+enum PublishStatus {
+  draft
+  scheduled
+  published
+}
+
+enum ConsultationStatus {
+  new
+  contacted
+  closed
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         Role     @default(admin)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  articles     Article[]
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String?
+  sortOrder   Int       @default(0)
+  isActive    Boolean   @default(true)
+  accentColor String    @default("#E85D2C")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  articles    Article[]
+}
+
+model Article {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  categoryId      String
+  category        Category      @relation(fields: [categoryId], references: [id])
+  title           String
+  excerpt         String
+  content         String
+  coverImage      String
+  author          String
+  status          PublishStatus @default(draft)
+  publishAt       DateTime?
+  publishedAt     DateTime?
+  seoTitle        String?
+  seoDescription  String?
+  ogImage         String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  createdById     String?
+  createdBy       User?         @relation(fields: [createdById], references: [id])
+}
+
+model Video {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  thumbnail      String
+  videoUrl       String?
+  duration       String
+  views          Int           @default(0)
+  status         PublishStatus @default(draft)
+  publishAt      DateTime?
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  ogImage        String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Course {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  description    String
+  image          String
+  icon           String
+  modules        Json
+  sortOrder      Int           @default(0)
+  status         PublishStatus @default(draft)
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  ogImage        String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Solution {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  subtitle       String
+  description    String
+  image          String
+  features       Json
+  sortOrder      Int           @default(0)
+  status         PublishStatus @default(draft)
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  ogImage        String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model ServiceTimelineItem {
+  id          String @id @default(cuid())
+  title       String
+  description String
+  icon        String @default("Building")
+  sortOrder   Int    @default(0)
+}
+
+model NewsletterSubscriber {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  source       String   @default("sidebar")
+  subscribedAt DateTime @default(now())
+}
+
+model Consultation {
+  id        String             @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  notes     String?
+  status    ConsultationStatus @default(new)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+}
+
+model SiteSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
