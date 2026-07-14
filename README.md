@@ -40,4 +40,8 @@ cd premedia-backend
 ./deploy/deploy.sh
 ```
 
+Deploy builds the frontend from the sibling `future-media-pulse/` directory inside this monorepo.
+
 See `premedia-backend/README.md` for API details.
+
+> **Workspace note:** Use this monorepo (`Desktop/premedia`) as the single source of truth. Older standalone folders on Desktop were archived as `*.archive`.
