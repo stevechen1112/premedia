@@ -1,12 +1,43 @@
-# PRE MEDIA 文章前台 SEO 變更規格（逐篇 Before／After）
+# PRE MEDIA 文章前台 SEO 變更規格（逐篇 Before／After＋學習說明）
 
 | 項目 | 說明 |
 |------|------|
-| 文件日期 | 2026-07-14 |
+| 文件日期 | 2026-07-14（學習說明補強同日） |
 | 資料基準 | 生產環境 23 篇已發布文章 |
-| 文件用途 | 先審核「會改什麼」；**本文件不代表已套用前台** |
+| 文件用途 | 審核「會改什麼」＋說明「為什麼這樣改」；**尚未套用前台** |
 | 實作階段 | 下一階段（Phase 2b+） |
 | 核心原則 | 一頁一主詞；週報不搶常青教學詞；只連向真正相關內容 |
+| 怎麼讀 | 先讀「學習導讀」→ 再看逐篇的 **為什麼這樣改** → 最後才看 Before／After 字句 |
+
+
+## 學習導讀｜為什麼 SEO 要這樣改（先讀這段）
+
+這次大改不是「把關鍵字塞進標題」而已。你可以把搜尋引擎想成一個很忙的圖書館員：它要在一秒內判斷「這頁在回答什麼問題」，並決定要不要把這頁排到搜尋結果前面。我們改的每一項，都是在幫它更快、更準地做這件事。
+
+### 五種改動各自解決什麼問題
+
+| 改什麼 | 使用者／Google 看得到嗎 | 為什麼要改 |
+|--------|-------------------------|------------|
+| **Primary 關鍵字** | 間接（透過標題、首段、內文） | 一頁只回答一個主要搜尋意圖。若兩頁搶同一主詞，Google 不知道該推哪頁，兩邊都變弱（這叫 **keyword cannibalization／關鍵字互搶**）。 |
+| **顯示標題／H1** | 前台列表＋文章頁大標 | H1 是頁面主題的「正式宣告」。標題太長、太文青、或主詞放後面，人類與爬蟲都較難一眼抓到主題。 |
+| **SEO Title** | 搜尋結果藍字連結（可與 H1 略不同） | 搜尋結果空間有限（約 50–60 字）。超過會被截斷；截斷點若落在主詞後面，點擊率會掉。 |
+| **SEO Description** | 搜尋結果灰字摘要 | 不一定直接影響排名，但影響「要不要點進來」。應含主詞＋利益點，單行、可讀。換行與「未來…」這類截斷會顯得不專業。 |
+| **首段** | 文章開頭＋爬蟲常抽摘要 | Google 很看重頁面開頭是否快速對題。首段若不出現主詞、或先講故事太久，主題訊號會變弱。 |
+| **內鏈** | 文章內可點連結 | 告訴 Google「這幾頁主題相關」；也把讀者從新聞／產品文導向你真正想排名的常青頁（pillar）。硬塞無關連結沒幫助，還傷體驗。 |
+
+### Tier 是什麼？為什麼週報不能搶「AI Agent 是什麼」
+
+- **Tier 1／2（常青）**：長期都有人搜，例如「AI Agent 是什麼」「企業導入 AI Agent」。這些頁值得反覆優化、累積內鏈。
+- **Tier 3（產品）**：Claude Cowork、Copilot Cowork 等。有搜尋量，但產品生命週期短，標題要含產品名，不要硬搶通用 Agent 定義詞。
+- **Tier 4（週報／事件）**：本週新聞、Fable 5 暫停等。流量來得快去得也快。若週報標題寫成「AI Agent 是什麼」，會跟教學頁互搶，結果兩邊都排不好。
+
+### 三個你這次一定要記住的判斷句
+
+1. **先問：這頁要成為哪個搜尋問題的標準答案？** → 那就是 Primary。  
+2. **標題與首段必須讓人 3 秒內看出答案方向。**  
+3. **內鏈是把流量與權重「導向你想養大的頁」，不是裝飾。**
+
+---
 
 ## 0. 這一階段會改哪些前台訊號
 
@@ -41,6 +72,17 @@
 
 **定位：需微調（Tier 4 事件／產品文，不搶「AI Agent vs ChatGPT」）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Primary 選產品比較詞，不選「AI Agent vs ChatGPT」：** 這篇比較的是 GPT-5.6 與 ChatGPT Work 兩項產品，不是通用「Agent 對 ChatGPT」教學。若硬搶後者，會跟 `what-is-ai-agent` 互搶，兩頁都變弱。
+- **標題拿掉「一次看懂 OpenAI 這次更新」：** 「這次更新」是新聞口吻、時效短，且主詞被擠到前面後仍偏長。改成「功能與使用情境比較」直接對應搜尋意圖（比較型查詢）。
+- **Description 縮短並具體化：** Before 列太多產品名（Sol／Terra／Luna／Chat／Codex），摘要變雜訊。After 先講清楚「比什麼」，點擊動機更明確。
+- **首段補評估者視角：** 讓進來的人立刻知道「這頁能幫我做產品選型」，不是另一篇產業評論。
+- **內鏈邏輯：** 產品文 → 定義頁／流程頁／Codex 專文。讀者若卡住概念，有地方深讀；常青頁也收到權重。
+
+</details>
+
 - Primary：GPT-5.6 vs ChatGPT Work
 - Secondary：ChatGPT Work、OpenAI Codex
 - Before 顯示標題／SEO Title：`GPT-5.6 與 ChatGPT Work 差在哪？一次看懂 OpenAI 這次更新重點`
@@ -58,6 +100,17 @@
 
 **定位：需改（Tier 4 週報，縮短標題）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **這是週報（Tier 4）：** 目標不是長期排名「AI Agent 是什麼」，而是讓當期事件可讀、可分享，並把人導向深度文。
+- **標題從 60+ 字砍到約 25 字：** 搜尋結果與手機列表會截斷；VOL 編號＋三個長事件名塞在一起，SERP 幾乎只剩「VOL.005｜本週…」。縮短後主事件仍在，點擊率通常更好。
+- **VOL 從 SEO Title 拿掉：** 系列編號對內部有用，對搜尋用戶幾乎無意義；改放內文或標籤即可。
+- **Description 只留三件事：** Before 是長句堆砌；After 用「整理本週三項…」結構，掃讀更容易。
+- **內鏈到深度文與 `/ai-news`：** 週報是入口，不是終點。OpenAI 細節 → 專文；成本討論 → ROI 文；列表 → `/ai-news`。
+
+</details>
+
 - Primary：本週 AI 新聞 2026/07/06
 - Secondary：GPT-5.6、AI 成本
 - Before 顯示標題／SEO Title：`VOL.005｜本週 AI 大小事：OpenAI 全面搶工作入口、AI 燒錢競賽連馬克思都開始踩煞車？反 AI 聲浪走上街頭`
@@ -74,6 +127,17 @@
 ### 03｜`enterprise-ai-agent-guide`
 
 **定位：需微調（Tier 1 主力頁：企業導入 AI Agent）**
+
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **這是 Tier 1 商業頁：** 「企業導入 AI Agent」商業意圖強（可能轉成諮詢／方案），必須清楚宣告。
+- **Before 標題把主詞放後半：** 前半是「和一般 AI 工具有什麼不同」（比較／定義意圖），後半才是導入。Google 與讀者可能以為這是定義文，跟 `what-is-ai-agent` 重疊。After 把「企業導入 AI Agent」置前，頁面角色立刻分開。
+- **Description 以「導入前該準備什麼」開場：** 對齊決策者搜尋語氣；並保留 vs ChatGPT／RPA 作為 secondary 覆蓋。
+- **首段明確說「聚焦導入，不重複定義」：** 主動把定義任務讓給 `what-is-ai-agent`，這是反互搶的寫作技巧。
+- **內鏈形成決策路徑：** 定義 → 流程 → 人機把關 → ROI。這是企業買家真實閱讀順序。
+
+</details>
 
 - Primary：企業導入 AI Agent
 - Secondary：AI Agent 導入流程、AI Agent vs RPA
@@ -93,6 +157,17 @@
 
 **定位：需微調（Tier 2 主力頁）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Primary 鎖定 HITL 概念詞：** 這是專業但仍有搜尋量的常青詞；同時用「人機協作 AI」「AI Agent 風險」當 secondary 擴大覆蓋。
+- **標題微調「為何需要人類把關」：** 把抽象縮寫翻成企業能理解的利益／風險語言，仍保留英文主詞（搜尋常混用中英）。
+- **Description 補「權責與審核」：** 企業搜尋 HITL 常是因為資安／合規焦慮，不只好奇名詞。
+- **首段點出「風險控制設計」：** 讓主題從「科普」升級成「治理方法」，與導入指南互補、不互搶定義。
+- **內鏈：** 定義頁補背景；導入指南補落地；Tool Use 補「工具一開就有風險」的技術脈絡。
+
+</details>
+
 - Primary：Human in the loop
 - Secondary：人機協作 AI、AI Agent 風險
 - Before 顯示標題／SEO Title：`Human in the loop 是什麼？為什麼不能完全放手給 AI Agent？`
@@ -110,6 +185,17 @@
 
 **定位：可維持主題，僅精簡（Tier 4 事件文）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **事件文精簡即可，不必大改主題：** Primary 就是產品事件名「Claude Fable 5」。
+- **標題刪「一次看懂」等填充語：** 不增加資訊量，卻佔字數。保留「暫停原因與安全限制」才是搜尋者真正想知道的。
+- **Description 去掉過長機制清單：** Before 把 Mythos、safeguards、fallback 全塞進摘要；After 仍覆蓋但更可讀。
+- **首段區分「能力 vs 政策」：** 幫讀者建立閱讀框架，也降低誤解成「模型大升級」的期待。
+- **內鏈到 HITL 與當期週報：** 事件 → 治理概念；事件 → 週報脈絡。不連到「AI Agent 是什麼」以免事件文搶教學詞。
+
+</details>
+
 - Primary：Claude Fable 5
 - Secondary：Claude Fable 5 重新部署、AI 安全限制
 - Before 顯示標題／SEO Title：`Claude Fable 5 重新部署，一次看懂暫停原因、模型能力與安全限制`
@@ -125,6 +211,15 @@
 ### 06｜`ai-news-0629`
 
 **定位：需改（Tier 4 週報，縮短標題）**
+
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **與其他週報同一套規則：** 縮標題、去 VOL、三主題、導向深度文。
+- **為什麼連 Fable 5 專文而不是定義文：** 當期最大事件已有深度文，週報應分流到專文，避免週報自己變成「Fable 5 百科」。
+- **Codex 連產品文：** 硬體／Codex Micro 屬於產品線延伸，給專文承接長期搜尋。
+
+</details>
 
 - Primary：本週 AI 新聞 2026/06/29
 - Secondary：Claude Fable 5、AI 算力、Codex
@@ -142,6 +237,17 @@
 ### 07｜`ai-agent-enterprise-workflow`
 
 **定位：需微調（Tier 1 主力頁：AI Agent 工作流程）**
+
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Before 標題像口號，不像搜尋查詢：** 「不要只跟 AI 聊天」有傳播力，但搜尋量與意圖對齊較弱。人們較常搜「AI Agent 工作流程／自動化流程」。
+- **把 Primary 放到標題最前：** 這頁的角色是「怎麼設計流程」，不是「Agent 定義」也不是「要不要導入」。三頁分工：定義／導入／流程。
+- **Description 問句開頭「如何設計」：** 對齊 how-to 意圖；並點出產業案例，提高點擊。
+- **首段直接說「本文聚焦工作流程」：** 再次用文案邊界防互搶。
+- **內鏈四向：** 定義、導入、Tool Use、HITL——剛好組成 Agent 落地的技術＋治理拼圖。
+
+</details>
 
 - Primary：AI Agent 工作流程
 - Secondary：AI 自動化工作流程、AI Agent 應用
@@ -161,6 +267,17 @@
 
 **定位：需微調（Tier 2 主力頁）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **保留「Tool Use 是什麼」定義結構：** 這是正確的常青句型（What is X）。
+- **後半從口號改成機制說明：** 「才能真的開始幫你做事」情緒好但資訊少；「呼叫工具與 API」對齊真實搜尋／學習目標。
+- **Description 補 API／function calling：** 進階讀者會用這些詞搜；同時仍白話解釋。
+- **首段點明「是 Agent 的能力元件，不是 Agent 本體」：** 防止這頁被誤當成 Agent 定義頁。
+- **內鏈到 Context：** Tool Use 常要讀檔／查資料，上下文品質直接影響工具呼叫成敗——這是概念叢集，不是硬塞。
+
+</details>
+
 - Primary：Tool Use 是什麼
 - Secondary：AI 工具使用、function calling
 - Before 顯示標題／SEO Title：`Tool Use 是什麼？你的 AI 要會用工具，才能真的開始幫你做事`
@@ -179,6 +296,16 @@
 
 **定位：需微調（Tier 3 產品文）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Primary 是產品名 Claude Tag：** 產品文必須讓產品名可被搜到；「這代表什麼」太虛。
+- **標題加上「Slack 團隊型 AI Agent」：** 補使用場景與品類，長尾搜尋（Slack AI agent）較容易對上，但仍不搶通用「AI Agent 是什麼」。
+- **首段標明「產品案例，非通用教學」：** 主動降權通用意圖，保護定義頁。
+- **內鏈 Claude Cowork：** 同品牌產品線互連，方便比較選型。
+
+</details>
+
 - Primary：Claude Tag
 - Secondary：Slack AI Agent、團隊型 AI Agent
 - Before 顯示標題／SEO Title：`Claude Tag 是什麼？ Anthropic 把 AI agent 放進 Slack，這代表什麼？`
@@ -196,6 +323,14 @@
 
 **定位：需改（Tier 4 週報，縮短標題）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **週報標準作業：** 縮短、三主題、不塞教學主詞。
+- **內鏈 HITL／ROI：** 本週主題是監管與成本——對應治理與成效頁，比連定義頁更貼題。
+
+</details>
+
 - Primary：本週 AI 新聞 2026/06/22
 - Secondary：AI 模型監管、Gemini、AI 成本
 - Before 顯示標題／SEO Title：`VOL.003｜本週 AI 大小事：最強模型先過白宮、Gemini 3.5 Pro 踩煞車？AI 成本開始轉嫁到你身上`
@@ -212,6 +347,17 @@
 ### 11｜`ai-roi-challenge`
 
 **定位：需改（Tier 2 主力頁：企業 AI 導入 ROI）**
+
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Before 標題資訊過載：** 問句＋兩個百分比＋「該怎麼做」全塞，超過 55 字，手機必截斷；百分比也容易過時。
+- **After 改成「ROI 怎麼算／場景到驗收」：** 對齊決策搜尋（how to measure），比聳動統計更耐看、更常青。
+- **百分比可留在內文當證據，不放標題：** 標題負責意圖，內文負責說服。
+- **首段改「ROI 定義」＋去掉「你家特別爛」：** 前者建立專業框架；後者口吻傷品牌信任，也不利分享。
+- **內鏈到流程／導入／solutions：** ROI 文的下一步通常是「怎麼做」與「找方案」，這是轉換路徑設計。
+
+</details>
 
 - Primary：企業 AI 導入 ROI
 - Secondary：企業導入 AI、AI 導入成效
@@ -233,6 +379,17 @@
 
 **定位：需改（Tier 2 主力頁：LLM 是什麼）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Before 標題後半搶到「如何讓 ChatGPT 符合答案」：** 那是提示工程／使用技巧意圖，會稀釋「LLM 是什麼」定義意圖。
+- **After 回到定義＋原理：** 定義頁要先贏「是什麼」，技巧可當 secondary 或另開文。
+- **首段把定義句提前：** 很多原文先講使用情境才定義；SEO 與教學都建議「先定義再展開」。
+- **Description 去掉換行、補限制與 Context：** 單行、完整；並為內鏈到 Context／Tool Use 鋪路。
+- **內鏈 Agent／Tool Use：** 告訴讀者「LLM 之上還有 Agent／工具」——這是主題叢集，不是離題。
+
+</details>
+
 - Primary：LLM 是什麼
 - Secondary：大型語言模型是什麼、ChatGPT
 - Before 顯示標題／SEO Title：`LLM 是什麼？怎麼樣能讓 ChatGPT 的回答都符合我想要的答案？`
@@ -250,6 +407,15 @@
 
 **定位：可維持主題，微調用語（Tier 3 產品文）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **產品更新文：保留產品名＋更新重點即可。**
+- **「工作流」改「工作流程」：** 用詞統一，和站內「AI Agent 工作流程」叢集一致，但不把本頁做成通用流程 pillar。
+- **首段聲明「不是通用 Agent 教學」：** 防止產品更新文誤吸 Tier 1 流量期待。
+
+</details>
+
 - Primary：Claude Design
 - Secondary：AI 設計工作流程
 - Before 顯示標題／SEO Title：`Claude Design 更新四大重點，如何串聯設計工作流減少重工`
@@ -265,6 +431,14 @@
 ### 14｜`ai-news-0615`
 
 **定位：需改（Tier 4 週報，縮短標題）**
+
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **週報標準作業。** Before 的 title 與 seoTitle 還不一致（VOL.002 vs 02期）——這本身就傷品牌一致性。
+- **「Agent 安全」只當新聞主題，不當教學 Primary：** 安全細節導向 HITL 文；Siri 細節導向 Apple 專文。
+
+</details>
 
 - Primary：本週 AI 新聞 2026/06/15
 - Secondary：Claude 管制、Siri AI、Agent 安全
@@ -284,6 +458,16 @@
 
 **定位：需微調（Tier 3 產品比較文）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Before 用「代表什麼？低 30%?」：** 問號＋未驗證成本宣稱當標題，SEO 與信任都弱；成本數字應放內文並附條件。
+- **After 走「是什麼＋vs Claude Cowork」：** 比較型搜尋明確，也服務選型讀者。
+- **首段強調「不把官方宣稱當結論」：** 媒體站要建立可信度；這也是內容差異化。
+- **內鏈 Claude Cowork／導入／流程：** 比較文必須能跳到對照產品與落地方法。
+
+</details>
+
 - Primary：Copilot Cowork
 - Secondary：Copilot Cowork vs Claude Cowork、企業 AI Agent
 - Before 顯示標題／SEO Title：`微軟推出 Copilot Cowork 代表什麼？平均成本比 Claude Cowork 低 30%?`
@@ -300,6 +484,14 @@
 ### 16｜`ai-news-0608`
 
 **定位：需改（Tier 4 週報，縮短標題）**
+
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **週報標準作業；統一系列命名。**
+- **ChatGPT 入口戰可連 Agent 定義：** 因為新聞談的是「從聊天變工作入口」——這正好是 Agent 概念的入口故事，但仍用週報當導流，不把週報標題改成定義詞。
+
+</details>
 
 - Primary：本週 AI 新聞 2026/06/08
 - Secondary：Siri AI、Amazon AI、ChatGPT
@@ -319,6 +511,16 @@
 
 **定位：需微調（Tier 3 產品文）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Before「到底想改變什麼」太文青、意圖模糊。**
+- **After 用「是什麼／功能與定位」：** 對齊資訊型搜尋；把 Apple Intelligence 置前（系統層級概念），Siri AI 當 secondary。
+- **首段先區分兩個名詞：** 讀者最大困惑就是兩者差異——先解惑再談體驗。
+- **內鏈週報當背景、Agent 當概念對照：** 產品 ↔ 時事 ↔ 抽象概念，形成閱讀路徑。
+
+</details>
+
 - Primary：Apple Intelligence
 - Secondary：Siri AI、系統級 AI
 - Before 顯示標題／SEO Title：`Apple 推出的 Siri AI 和 Apple Intelligence 到底想改變什麼？`
@@ -334,6 +536,16 @@
 ### 18｜`what-is-claude-cowork`
 
 **定位：需改（Tier 3 產品主力頁）**
+
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Before 標題過長且像導讀文案：** 主詞「Claude Cowork」被前後修飾淹沒。
+- **After 經典「是什麼＋適用／導入」：** 產品 pillar 標準結構，利於長期累積。
+- **首段直接定義產品：** 定義句前置，和 LLM／Agent 教學頁同一紀律。
+- **內鏈流程／導入／Copilot：** 產品 → 通用方法 → 競品，方便決策，也分散互連權重。
+
+</details>
 
 - Primary：Claude Cowork
 - Secondary：Claude Cowork 適用工作、Agentic AI
@@ -352,6 +564,15 @@
 
 **定位：需微調（Tier 3 產品／產業文）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **「AI 軍團」比喻傳播強但搜尋弱：** 改成「7 款 AI 模型／MAI／企業布局」對齊可搜實體詞。
+- **Description 刪「未來....」截斷：** 這是明顯的編輯未完成，會傷害點擊與信任。
+- **首段限制範圍：** 避免一篇模型新聞被寫成企業導入總論，搶 `enterprise-ai-agent-guide`。
+
+</details>
+
 - Primary：Microsoft AI 模型
 - Secondary：MAI 模型、Microsoft Foundry
 - Before 顯示標題／SEO Title：`Microsoft 一口氣推出 7 款 AI 模型，微軟為什麼開始打造自己的 AI 軍團？`
@@ -367,6 +588,16 @@
 ### 20｜`openai-codex-update`
 
 **定位：需微調（Tier 3 產品主力頁）**
+
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **保留 Codex 產品主詞，弱化「AI coding agent」當唯一賣點：** 後者太泛，易與通用 Agent 文重疊。
+- **標題改「是什麼／從 Coding Agent 到團隊工作台」：** 同時覆蓋定義與更新敘事。
+- **首段聲明不搶「AI Agent 工具」泛用詞：** 缺口文「AI Agent 工具」未來會另建；本頁先守產品邊界。
+- **內鏈 Tool Use／流程／HITL：** Codex 本質是工具編排＋審核，概念互鏈合理。
+
+</details>
 
 - Primary：OpenAI Codex
 - Secondary：AI coding agent、Codex plugins
@@ -385,6 +616,16 @@
 
 **定位：需改（Tier 3 趨勢文，標題過長）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Before 標題過長且多主詞：** 「AI 創業」「Claude 官方」「AI-Native Startup」「瓶頸不是技術」——搜尋引擎難以判斷主題。
+- **After 單一主詞 AI-Native Startup＋四階段：** 清晰、可記、可排長期。
+- **首段給定義：** 很多讀者連名詞都不熟；先定義再談瓶頸。
+- **不把「AI 商業應用」當 Primary：** 那是首頁／產業叢集詞，避免新創文搶站級主詞。
+
+</details>
+
 - Primary：AI-Native Startup
 - Secondary：AI 原生新創、AI 創業
 - Before 顯示標題／SEO Title：`AI 創業正夯，Claude 官方告訴你 AI 原生新創 AI-Native Startup 真正的瓶頸不是技術`
@@ -402,6 +643,16 @@
 
 **定位：需微調（Tier 2 主力頁）**
 
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **Before 標題像經驗談：** 「有時懂你有時失憶」生動，但主詞「Context／上下文」不夠前置。
+- **After 明確「AI 上下文是什麼＋與記憶差異」：** 這正是讀者最大混淆點，也是高價值 secondary。
+- **首段定義前置：** 與其他「是什麼」系列同一模板，網站教學文風格一致。
+- **內鏈 LLM／Tool Use／Agent：** Context 是橫切能力，連三個相關概念頁可強化新手必修叢集。
+
+</details>
+
 - Primary：AI 上下文是什麼
 - Secondary：Context 是什麼、AI 記憶
 - Before 顯示標題／SEO Title：`Context 是什麼？AI 有時懂你，有時又像失憶，可能是你的上下文不夠清楚`
@@ -418,6 +669,18 @@
 ### 23｜`what-is-ai-agent`
 
 **定位：需微調（Tier 1 唯一主力頁：AI Agent 是什麼）**
+
+<details>
+<summary><strong>為什麼這樣改（點開學習）</strong></summary>
+
+- **這是全站最重要的定義頁（Tier 1 #1）。** 幾乎所有產品／週報／導入文都應能連回來。
+- **標題補「與 ChatGPT 的差異」：** 「AI Agent vs ChatGPT」是高價值比較意圖；在定義頁用 secondary／標題覆蓋，比另開弱頁或讓產品文搶詞更穩（至少在缺口比較文上線前）。
+- **Description 涵蓋定義＋差異＋應用＋導入觀念：** 一頁可吃多意圖，但仍以「是什麼」為主。
+- **首段第一句就是定義：** 定義頁黃金法則——別先說故事太久。
+- **首段聲明導入／流程另有專文：** 主動分流，保護另外兩篇 Tier 1。
+- **內鏈四件套：** 流程、導入、Tool Use、HITL——這就是 Agent 主題叢集的骨架。
+
+</details>
 
 - Primary：AI Agent 是什麼
 - Secondary：AI Agent vs ChatGPT、AI Agent 應用
@@ -484,3 +747,20 @@
    建議：統一成「本週 AI：三個主題」，VOL 編號保留在內文或標籤，不放 SEO Title。
 
 除上述兩項外，沒有阻塞性疑問；逐篇修改內容與內鏈位置已可依本文件直接執行。
+
+## 7. 給學習者的自我檢查清單
+
+之後你自己寫新文章或改標題時，可依序問：
+
+1. **這頁的唯一 Primary 是什麼？** 能否用一句話寫成「搜尋者的問題」？
+2. **站內是否已有另一頁在回答同一問題？** 有 → 改寫或合併，不要互搶。
+3. **標題前 20 字是否已含主詞？** 手機截斷後還看不看得懂？
+4. **SEO Title ≤55 字？Description 單行、含主詞與利益？**
+5. **首段 100 字內是否出現主詞並說明本文範圍？**
+6. **至少 2 條內鏈：一條連同叢集 pillar，一條連下一步行動（導入／方案／相關產品）？**
+7. **若是週報／單次事件：是否避免寫成常青定義標題？**
+
+---
+
+*文件產生：2026-07-14*  
+*同日補強：學習導讀＋逐篇「為什麼這樣改」*
