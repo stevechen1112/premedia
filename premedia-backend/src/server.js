@@ -13,6 +13,7 @@ import { adminRoutes } from './routes/admin.js';
 import { ensureUploadDir } from './lib/upload.js';
 import { startPublishScheduler } from './lib/scheduler.js';
 import { ogRoutes } from './routes/og.js';
+import { seoRoutes } from './routes/seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -39,6 +40,7 @@ fastify.get('/health', async () => ({ status: 'ok' }));
 await fastify.register(publicRoutes, { prefix: '/api/v1' });
 await fastify.register(authRoutes, { prefix: '/api/v1/auth' });
 await fastify.register(adminRoutes, { prefix: '/api/v1/admin' });
+await fastify.register(seoRoutes);
 await fastify.register(ogRoutes);
 
 if (fs.existsSync(adminDist)) {

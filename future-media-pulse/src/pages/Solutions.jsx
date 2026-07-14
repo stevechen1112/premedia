@@ -4,10 +4,20 @@ import { Check } from "lucide-react";
 import { useSolutions, useSiteContent } from "@/hooks/useContent";
 import { DEFAULT_SITE_CONTENT } from "@/lib/siteContent";
 import ConsultationButton from "@/components/shared/ConsultationButton";
+import SeoHead from "@/components/shared/SeoHead";
 
-function SolutionDetail({ solution, page }) {
+function SolutionDetail({ solution, page, brand }) {
+  const title = `${solution.seoTitle || solution.title} | ${brand.siteName}`;
+  const description = solution.seoDescription || solution.description || brand.metaDescription;
+
   return (
     <div className="min-h-screen bg-white">
+      <SeoHead
+        title={title}
+        description={description}
+        path={`/solutions/${solution.slug}`}
+        image={solution.ogImage || solution.image}
+      />
       <section className="relative bg-[#1B2A5E] overflow-hidden">
         <img
           src={solution.image}
@@ -61,11 +71,16 @@ export default function Solutions() {
         </div>
       );
     }
-    if (solution) return <SolutionDetail solution={solution} page={page} />;
+    if (solution) return <SolutionDetail solution={solution} page={page} brand={sc.brand} />;
   }
 
   return (
     <div className="min-h-screen bg-white">
+      <SeoHead
+        title={`${page.listHeroTitle} | ${sc.brand.siteName}`}
+        description={page.metaDescription || sc.brand.metaDescription}
+        path="/solutions"
+      />
       <section className="bg-[#1B2A5E] py-12 md:py-16">
         <div className="max-w-[1280px] mx-auto px-4">
           <span className="text-[10px] font-bold text-[#E85D2C] tracking-[0.3em] uppercase block mb-3">

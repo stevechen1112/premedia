@@ -1,6 +1,8 @@
 import { Zap, Globe, Users, Lightbulb } from "lucide-react";
 import ConsultationButton from "@/components/shared/ConsultationButton";
-import { useAboutContent } from "@/hooks/useContent";
+import SeoHead from "@/components/shared/SeoHead";
+import { useAboutContent, useSiteContent } from "@/hooks/useContent";
+import { DEFAULT_SITE_CONTENT } from "@/lib/siteContent";
 
 const iconMap = { Zap, Globe, Users, Lightbulb };
 
@@ -36,6 +38,7 @@ const fallback = {
 
 export default function About() {
   const { data: content = fallback, isLoading } = useAboutContent();
+  const { data: sc = DEFAULT_SITE_CONTENT } = useSiteContent();
   const c = content || fallback;
 
   if (isLoading) {
@@ -44,6 +47,11 @@ export default function About() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SeoHead
+        title={`關於我們 | ${sc.brand.siteName}`}
+        description={c.heroDescription || sc.brand.metaDescription}
+        path="/about"
+      />
       <section className="bg-[#1B2A5E] py-20 md:py-28">
         <div className="max-w-[1280px] mx-auto px-4">
           <span className="text-[10px] font-bold text-[#E85D2C] tracking-[0.3em] uppercase block mb-4">

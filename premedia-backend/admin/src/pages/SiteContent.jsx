@@ -120,14 +120,17 @@ export default function SiteContent() {
           <Section title="影音 / 方案 / AI 新動態頁">
             <Field label="影音 Hero 標籤" value={form.videosPage.heroLabel} onChange={(v) => set('videosPage', 'heroLabel', v)} />
             <Field label="影音 Hero 標題" value={form.videosPage.heroTitle} onChange={(v) => set('videosPage', 'heroTitle', v)} />
+            <Field label="影音頁 Meta 描述" value={form.videosPage.metaDescription || ''} onChange={(v) => set('videosPage', 'metaDescription', v)} rows={2} />
             <Field label="影音詳情返回連結" value={form.videosPage.backToList} onChange={(v) => set('videosPage', 'backToList', v)} />
             <Field label="影音找不到標題" value={form.videosPage.notFoundTitle} onChange={(v) => set('videosPage', 'notFoundTitle', v)} />
             <Field label="方案列表 Hero 標籤" value={form.solutionsPage.listHeroLabel} onChange={(v) => set('solutionsPage', 'listHeroLabel', v)} />
             <Field label="方案列表 Hero 標題" value={form.solutionsPage.listHeroTitle} onChange={(v) => set('solutionsPage', 'listHeroTitle', v)} />
+            <Field label="方案列表 Meta 描述" value={form.solutionsPage.metaDescription || ''} onChange={(v) => set('solutionsPage', 'metaDescription', v)} rows={2} />
             <Field label="方案詳情標籤" value={form.solutionsPage.detailHeroLabel} onChange={(v) => set('solutionsPage', 'detailHeroLabel', v)} />
             <Field label="核心功能標題" value={form.solutionsPage.featuresTitle} onChange={(v) => set('solutionsPage', 'featuresTitle', v)} />
             <Field label="AI 新動態預設標題" value={form.aiNewsPage.allTitle} onChange={(v) => set('aiNewsPage', 'allTitle', v)} />
             <Field label="AI 新動態預設標籤" value={form.aiNewsPage.allLabel} onChange={(v) => set('aiNewsPage', 'allLabel', v)} />
+            <Field label="AI 新動態 Meta 描述" value={form.aiNewsPage.metaDescription || ''} onChange={(v) => set('aiNewsPage', 'metaDescription', v)} rows={2} />
           </Section>
 
           <Section title="Sidebar">

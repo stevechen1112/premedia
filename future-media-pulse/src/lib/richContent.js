@@ -1,4 +1,8 @@
-import DOMPurify from 'dompurify';
+import DOMPurify from 'isomorphic-dompurify';
+
+const COLOR_STYLE_REGEX =
+  /^(?:#(?:[0-9a-f]{3}|[0-9a-f]{6})|rgb\(\s*(?:\d{1,3}\s*,\s*){2}\d{1,3}\s*\)|rgba\(\s*(?:\d{1,3}\s*,\s*){2}\d{1,3}\s*,\s*(?:0|1|0?\.\d+)\s*\)|hsl\(\s*\d{1,3}(?:deg)?\s*,\s*\d{1,3}%\s*,\s*\d{1,3}%\s*\)|hsla\(\s*\d{1,3}(?:deg)?\s*,\s*\d{1,3}%\s*,\s*\d{1,3}%\s*,\s*(?:0|1|0?\.\d+)\s*\))$/i;
+const FONT_SIZE_STYLE_REGEX = /^\d+(?:\.\d+)?(?:px|rem|em|%)$/i;
 
 const PURIFY_CONFIG = {
   ALLOWED_TAGS: [
@@ -9,7 +13,11 @@ const PURIFY_CONFIG = {
   ],
   ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'style', 'target', 'rel', 'class'],
   ALLOWED_STYLES: {
-    '*': { 'text-align': [/^center$/] },
+    '*': {
+      'text-align': [/^center$/],
+      'font-size': [FONT_SIZE_STYLE_REGEX],
+      color: [COLOR_STYLE_REGEX],
+    },
   },
 };
 
@@ -19,7 +27,7 @@ export function sanitizeRichHtml(html) {
   return DOMPurify.sanitize(html, PURIFY_CONFIG);
 }
 
-/** 將 CMS 內容（Markdown + HTML 混用）正規化為可排版 HTML */
+/** 將 CMS 內容（Markdown + HTML 混用）正規化為可排版 HTML — 與前台 src/lib/richContent.js 同步 */
 export function normalizeRichContent(content) {
   if (!content) return '';
 
@@ -62,9 +70,6 @@ export function normalizeRichContent(content) {
   text = wrapTables(text);
   return sanitizeRichHtml(text);
 }
-
-/** @deprecated 使用 normalizeRichContent */
-export const normalizeArticleContent = normalizeRichContent;
 
 function extractProtectedBlocks(text) {
   const placeholders = [];

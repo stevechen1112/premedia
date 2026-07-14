@@ -59,6 +59,8 @@ export const DEFAULT_SITE_CONTENT = {
   videosPage: {
     heroLabel: 'VIDEO COLUMN',
     heroTitle: '影音專欄',
+    metaDescription:
+      'PRE MEDIA 影音專欄以短影音與專題影音，快速掌握 AI 產業動態、工具更新與企業導入重點。',
     backToList: '返回影音專欄',
     notFoundTitle: '找不到此影音',
     noVideoUrl: '尚未設定影片連結',
@@ -66,12 +68,16 @@ export const DEFAULT_SITE_CONTENT = {
   solutionsPage: {
     listHeroLabel: 'SOLUTIONS',
     listHeroTitle: '解決方案',
+    metaDescription:
+      '探索 PRE MEDIA 的 AI 商業解決方案，協助企業導入 AI Agent、自動化流程與可落地的數位轉型路徑。',
     detailHeroLabel: 'SOLUTION',
     featuresTitle: '核心功能',
   },
   aiNewsPage: {
     allTitle: 'AI 新動態',
     allLabel: 'ALL CATEGORIES',
+    metaDescription:
+      '追蹤最新 AI 產業動態、模型更新與企業應用洞察，掌握 AI Agent、LLM 與商業落地趨勢。',
   },
   sidebar: {
     newsletterTitle: '訂閱 AI 趨勢',

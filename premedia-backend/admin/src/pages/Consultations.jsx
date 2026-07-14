@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
-import { consultationStatusLabel } from '../lib/labels';
+import {
+  CONSULTATION_SOURCE_LABELS,
+  consultationSourceLabel,
+  consultationStatusLabel,
+} from '../lib/labels';
 
 export default function Consultations() {
   const [items, setItems] = useState([]);
   const [selected, setSelected] = useState(null);
   const [statusFilter, setStatusFilter] = useState('');
+  const [sourceFilter, setSourceFilter] = useState('');
 
   const load = () => api.getConsultations().then((res) => setItems(res.data));
   useEffect(() => { load(); }, []);
@@ -18,7 +23,11 @@ export default function Consultations() {
     }
   };
 
-  const filtered = items.filter((c) => !statusFilter || c.status === statusFilter);
+  const filtered = items.filter(
+    (c) =>
+      (!statusFilter || c.status === statusFilter) &&
+      (!sourceFilter || c.source === sourceFilter),
+  );
 
   return (
     <>
@@ -31,13 +40,20 @@ export default function Consultations() {
             <option value="contacted">已聯絡</option>
             <option value="closed">已結案</option>
           </select>
+          <select value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
+            <option value="">全部來源</option>
+            {Object.entries(CONSULTATION_SOURCE_LABELS).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
         </div>
         <table className="table">
-          <thead><tr><th>姓名</th><th>Email</th><th>電話</th><th>狀態</th><th>時間</th><th></th></tr></thead>
+          <thead><tr><th>姓名</th><th>來源</th><th>Email</th><th>電話</th><th>狀態</th><th>時間</th><th></th></tr></thead>
           <tbody>
             {filtered.map((c) => (
               <tr key={c.id}>
                 <td>{c.name}</td>
+                <td>{consultationSourceLabel(c.source)}</td>
                 <td><a href={`mailto:${c.email}`}>{c.email}</a></td>
                 <td>{c.phone || '—'}</td>
                 <td>
@@ -61,6 +77,7 @@ export default function Consultations() {
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <h3 style={{ marginTop: 0 }}>諮詢詳情</h3>
             <p><strong>姓名：</strong>{selected.name}</p>
+            <p><strong>來源：</strong>{consultationSourceLabel(selected.source)}</p>
             <p><strong>Email：</strong><a href={`mailto:${selected.email}`}>{selected.email}</a></p>
             <p><strong>電話：</strong>{selected.phone || '—'}</p>
             <p><strong>狀態：</strong>{consultationStatusLabel(selected.status)}</p>

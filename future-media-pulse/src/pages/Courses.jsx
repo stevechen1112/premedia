@@ -2,6 +2,7 @@ import { Target, Wrench, TrendingUp, Building, User, Monitor, Settings, Headphon
 import { useCourses, useServiceTimeline, useCourseHeroImage, useSiteContent } from "@/hooks/useContent";
 import { DEFAULT_SITE_CONTENT } from "@/lib/siteContent";
 import ConsultationButton from "@/components/shared/ConsultationButton";
+import SeoHead from "@/components/shared/SeoHead";
 
 const iconMap = { Strategy: Target, Tools: Wrench, ROI: TrendingUp };
 const timelineIconMap = { Building, User, Monitor, Settings, Headphones };
@@ -74,6 +75,11 @@ export default function Courses() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SeoHead
+        title={`${page.heroTitle} | ${sc.brand.siteName}`}
+        description={page.heroDescription || sc.brand.metaDescription}
+        path="/courses"
+      />
       <section className="relative bg-[#1B2A5E] overflow-hidden">
         {heroImage && (
           <img

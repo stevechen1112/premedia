@@ -146,7 +146,13 @@ export default function ArticleEdit() {
         {error && <div className="error">{error}</div>}
         <form className="form-grid" onSubmit={handleSubmit}>
           <label>標題<input value={form.title} onChange={(e) => set('title', e.target.value)} required /></label>
-          <label>Slug<input value={form.slug} onChange={(e) => set('slug', e.target.value)} required /></label>
+          <label>
+            Slug
+            <input value={form.slug} onChange={(e) => set('slug', e.target.value)} required />
+            <span className="muted" style={{ marginTop: 6, display: 'block' }}>
+              僅限小寫英文、數字與連字號（例：ai-agent-guide）。新內容不可使用大寫。
+            </span>
+          </label>
           <label>
             分類
             <select
@@ -217,8 +223,20 @@ export default function ArticleEdit() {
           <fieldset style={{ border: '1px solid #eee', padding: 16 }}>
             <legend>SEO</legend>
             <div className="form-grid">
-              <label>SEO 標題<input value={form.seoTitle} onChange={(e) => set('seoTitle', e.target.value)} /></label>
-              <label>SEO 描述<textarea value={form.seoDescription} onChange={(e) => set('seoDescription', e.target.value)} /></label>
+              <label>
+                SEO 標題
+                <input value={form.seoTitle} onChange={(e) => set('seoTitle', e.target.value)} />
+                <span className="muted" style={{ marginTop: 6, display: 'block' }}>
+                  建議 50–55 字（目前 {[...(form.seoTitle || form.title || '')].length} 字）；過長會被搜尋結果截斷
+                </span>
+              </label>
+              <label>
+                SEO 描述
+                <textarea value={form.seoDescription} onChange={(e) => set('seoDescription', e.target.value)} />
+                <span className="muted" style={{ marginTop: 6, display: 'block' }}>
+                  建議 70–110 字（目前 {[...(form.seoDescription || form.excerpt || '')].length} 字）
+                </span>
+              </label>
               <ImageField label="OG 圖片" value={form.ogImage} onChange={(v) => set('ogImage', v)} />
             </div>
           </fieldset>

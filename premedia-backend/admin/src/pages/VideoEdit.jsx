@@ -15,6 +15,7 @@ const empty = {
   views: 0,
   status: 'draft',
   publishAt: '',
+  displayPublishedAt: '',
   seoTitle: '',
   seoDescription: '',
 };
@@ -43,6 +44,7 @@ export default function VideoEdit() {
         seoDescription: item.seoDescription || '',
         status: item.status || 'draft',
         publishAt: item.publishAt || '',
+        displayPublishedAt: item.displayPublishedAt || '',
         views: item.views ?? 0,
       }),
     })
@@ -58,6 +60,7 @@ export default function VideoEdit() {
       const payload = {
         ...form,
         publishAt: form.status === 'scheduled' ? form.publishAt || undefined : undefined,
+        displayPublishedAt: form.displayPublishedAt || null,
       };
       if (isNew) await api.createVideo(payload);
       else await api.updateVideo(id, payload);
@@ -98,7 +101,13 @@ export default function VideoEdit() {
         {error && <div className="error">{error}</div>}
         <form className="form-grid" onSubmit={handleSubmit}>
           <label>標題<input value={form.title} onChange={(e) => set('title', e.target.value)} required /></label>
-          <label>Slug<input value={form.slug} onChange={(e) => set('slug', e.target.value)} required /></label>
+          <label>
+            Slug
+            <input value={form.slug} onChange={(e) => set('slug', e.target.value)} required />
+            <span className="muted" style={{ marginTop: 6, display: 'block' }}>
+              僅限小寫英文、數字與連字號。請避免 vedio 等拼字錯誤。
+            </span>
+          </label>
           <ImageField label="縮圖" value={form.thumbnail} onChange={(v) => set('thumbnail', v)} required />
           <label>影片連結（YouTube 等）<input value={form.videoUrl} onChange={(e) => set('videoUrl', e.target.value)} placeholder="https://www.youtube.com/watch?v=... 或 /shorts/..." /></label>
           <label>時長<input value={form.duration} onChange={(e) => set('duration', e.target.value)} placeholder="18:24" required /></label>
@@ -127,10 +136,33 @@ export default function VideoEdit() {
                   </span>
                 </label>
               )}
+              <label>
+                前台顯示發布日期
+                <input
+                  type="date"
+                  value={form.displayPublishedAt}
+                  onChange={(e) => set('displayPublishedAt', e.target.value)}
+                />
+                <span className="muted" style={{ marginTop: 6, display: 'block' }}>
+                  這個日期只影響前台顯示文字，不改變實際發布時間與排序
+                </span>
+              </label>
             </div>
           </fieldset>
-          <label>SEO 標題<input value={form.seoTitle} onChange={(e) => set('seoTitle', e.target.value)} /></label>
-          <label>SEO 描述<textarea value={form.seoDescription} onChange={(e) => set('seoDescription', e.target.value)} /></label>
+          <label>
+            SEO 標題
+            <input value={form.seoTitle} onChange={(e) => set('seoTitle', e.target.value)} />
+            <span className="muted" style={{ marginTop: 6, display: 'block' }}>
+              建議 50–55 字（目前 {[...(form.seoTitle || form.title || '')].length} 字）
+            </span>
+          </label>
+          <label>
+            SEO 描述
+            <textarea value={form.seoDescription} onChange={(e) => set('seoDescription', e.target.value)} />
+            <span className="muted" style={{ marginTop: 6, display: 'block' }}>
+              建議 70–110 字（目前 {[...(form.seoDescription || '')].length} 字）
+            </span>
+          </label>
           <button className="btn btn-primary" type="submit">儲存</button>
         </form>
       </div>

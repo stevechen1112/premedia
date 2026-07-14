@@ -86,5 +86,6 @@ export function formatArticleForAdmin(article) {
 export function formatVideoForAdmin(video) {
   return {
     publishAt: formatDatetimeLocalTaipei(video.publishAt),
+    displayPublishedAt: video.displayPublishedAt || '',
   };
 }

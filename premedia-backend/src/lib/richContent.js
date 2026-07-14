@@ -1,5 +1,9 @@
 import DOMPurify from 'isomorphic-dompurify';
 
+const COLOR_STYLE_REGEX =
+  /^(?:#(?:[0-9a-f]{3}|[0-9a-f]{6})|rgb\(\s*(?:\d{1,3}\s*,\s*){2}\d{1,3}\s*\)|rgba\(\s*(?:\d{1,3}\s*,\s*){2}\d{1,3}\s*,\s*(?:0|1|0?\.\d+)\s*\)|hsl\(\s*\d{1,3}(?:deg)?\s*,\s*\d{1,3}%\s*,\s*\d{1,3}%\s*\)|hsla\(\s*\d{1,3}(?:deg)?\s*,\s*\d{1,3}%\s*,\s*\d{1,3}%\s*,\s*(?:0|1|0?\.\d+)\s*\))$/i;
+const FONT_SIZE_STYLE_REGEX = /^\d+(?:\.\d+)?(?:px|rem|em|%)$/i;
+
 const PURIFY_CONFIG = {
   ALLOWED_TAGS: [
     'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
@@ -9,7 +13,11 @@ const PURIFY_CONFIG = {
   ],
   ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'style', 'target', 'rel', 'class'],
   ALLOWED_STYLES: {
-    '*': { 'text-align': [/^center$/] },
+    '*': {
+      'text-align': [/^center$/],
+      'font-size': [FONT_SIZE_STYLE_REGEX],
+      color: [COLOR_STYLE_REGEX],
+    },
   },
 };
 

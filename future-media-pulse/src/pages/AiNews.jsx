@@ -1,14 +1,27 @@
 import ArticleCard from "@/components/cards/ArticleCard";
 import Sidebar from "@/components/shared/Sidebar";
-import { useArticles } from "@/hooks/useContent";
+import SeoHead from "@/components/shared/SeoHead";
+import { useArticles, useSiteContent } from "@/hooks/useContent";
 import { useAiNewsRouteConfig } from "@/lib/routes";
+import { DEFAULT_SITE_CONTENT } from "@/lib/siteContent";
 
 export default function AiNews() {
   const { categorySlug, title, label } = useAiNewsRouteConfig();
   const { data: articles = [], isLoading, isError } = useArticles(categorySlug);
+  const { data: sc = DEFAULT_SITE_CONTENT } = useSiteContent();
+  const path = categorySlug ? `/ai-news/${categorySlug}` : "/ai-news";
 
   return (
     <div className="min-h-screen bg-white">
+      <SeoHead
+        title={`${title} | ${sc.brand.siteName}`}
+        description={
+          categorySlug
+            ? `${title}相關 AI 產業動態與深度解析，由 PRE MEDIA 未來序持續更新。`
+            : sc.aiNewsPage?.metaDescription || sc.brand.metaDescription
+        }
+        path={path}
+      />
       <section className="bg-[#1B2A5E] py-12 md:py-16">
         <div className="max-w-[1280px] mx-auto px-4">
           <span className="text-[10px] font-bold text-[#E85D2C] tracking-[0.3em] uppercase block mb-3">

@@ -9,8 +9,21 @@ import {
 import { getAboutContent } from '../lib/about.js';
 import { getAdBanner } from '../lib/adBanner.js';
 import { getSiteContent } from '../lib/siteContent.js';
+import { getArticleSlugRedirect, getVideoSlugRedirect } from '../lib/slugRedirects.js';
 
 const published = { status: 'published' };
+
+function getVideoFrontendSortDate(video) {
+  return video.displayPublishedAt || video.publishedAt?.toISOString().slice(0, 10) || '';
+}
+
+function sortVideosForFrontend(videos) {
+  return [...videos].sort((a, b) => {
+    const dateCompare = getVideoFrontendSortDate(b).localeCompare(getVideoFrontendSortDate(a));
+    if (dateCompare !== 0) return dateCompare;
+    return new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0);
+  });
+}
 
 export async function publicRoutes(fastify) {
   fastify.get('/categories', async () => {
@@ -54,11 +67,20 @@ export async function publicRoutes(fastify) {
       include: { category: true },
     });
 
-    if (!article) {
-      return reply.code(404).send({ error: 'Article not found' });
+    if (article) {
+      return { data: serializeArticle(article, { includeContent: true, normalizeContent: true }) };
     }
 
-    return { data: serializeArticle(article, { includeContent: true, normalizeContent: true }) };
+    const redirected = getArticleSlugRedirect(request.params.slug);
+    if (redirected) {
+      const target = await prisma.article.findFirst({
+        where: { slug: redirected, ...published },
+        select: { id: true },
+      });
+      if (target) return reply.redirect(`/api/v1/articles/${redirected}`, 301);
+    }
+
+    return reply.code(404).send({ error: 'Article not found' });
   });
 
   fastify.get('/videos', async () => {
@@ -66,7 +88,7 @@ export async function publicRoutes(fastify) {
       where: published,
       orderBy: { publishedAt: 'desc' },
     });
-    return { data: videos.map(serializeVideo) };
+    return { data: sortVideosForFrontend(videos).map(serializeVideo) };
   });
 
   fastify.get('/videos/:slug', async (request, reply) => {
@@ -74,11 +96,20 @@ export async function publicRoutes(fastify) {
       where: { slug: request.params.slug, ...published },
     });
 
-    if (!video) {
-      return reply.code(404).send({ error: 'Video not found' });
+    if (video) {
+      return { data: serializeVideo(video) };
     }
 
-    return { data: serializeVideo(video) };
+    const redirected = getVideoSlugRedirect(request.params.slug);
+    if (redirected) {
+      const target = await prisma.video.findFirst({
+        where: { slug: redirected, ...published },
+        select: { id: true },
+      });
+      if (target) return reply.redirect(`/api/v1/videos/${redirected}`, 301);
+    }
+
+    return reply.code(404).send({ error: 'Video not found' });
   });
 
   fastify.get('/courses', async () => {
@@ -163,17 +194,23 @@ export async function publicRoutes(fastify) {
   });
 
   fastify.post('/consultations', async (request, reply) => {
-    const { name, email, phone, message } = request.body || {};
+    const { name, email, phone, message, source } = request.body || {};
 
     if (!name?.trim() || !email?.trim() || !message?.trim()) {
       return reply.code(400).send({ error: 'Name, email, and message are required' });
     }
+
+    const normalizedSource =
+      typeof source === 'string' && source.trim()
+        ? source.trim().slice(0, 64)
+        : 'general-consult';
 
     const consultation = await prisma.consultation.create({
       data: {
         name: name.trim(),
         email: email.trim(),
         phone: phone?.trim() || null,
+        source: normalizedSource,
         message: message.trim(),
       },
     });

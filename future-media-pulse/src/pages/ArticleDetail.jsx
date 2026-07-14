@@ -1,9 +1,10 @@
 import { useParams, Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ArrowLeft, Calendar, User as UserIcon, Tag } from "lucide-react";
 import ArticleCard from "@/components/cards/ArticleCard";
 import { useArticle, useArticles, useSiteContent } from "@/hooks/useContent";
 import RichContent from "@/components/shared/RichContent";
+import Breadcrumbs from "@/components/shared/Breadcrumbs";
+import SeoHead from "@/components/shared/SeoHead";
 import { DEFAULT_SITE_CONTENT } from "@/lib/siteContent";
 import { absoluteUrl } from "@/lib/absoluteUrl";
 
@@ -25,6 +26,12 @@ export default function ArticleDetail() {
   if (isError || !article) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
+        <SeoHead
+          title={`${articleText.notFoundTitle} | ${brand.siteName}`}
+          description={articleText.notFoundTitle}
+          path={`/articles/${slug}`}
+          noindex
+        />
         <div className="text-center">
           <h1 className="text-4xl font-black text-[#1B2A5E] mb-4">404</h1>
           <p className="text-gray-500 mb-6">{articleText.notFoundTitle}</p>
@@ -40,25 +47,38 @@ export default function ArticleDetail() {
     .filter((a) => a.category === article.category && a.id !== article.id)
     .slice(0, 3);
 
-  const seoTitle = article.seoTitle || article.title;
+  const seoTitle = `${article.seoTitle || article.title} | ${brand.articleTitleSuffix}`;
   const seoDescription = article.seoDescription || article.excerpt;
-  const ogImage = absoluteUrl(article.ogImage || article.coverImage);
-  const pageUrl = absoluteUrl(`/articles/${article.slug}`);
+  const image = article.ogImage || article.coverImage;
   const badgeColor = article.categoryColor || "#E85D2C";
+  const breadcrumbItems = [
+    { label: "首頁", href: "/" },
+    { label: article.category || "AI 新動態", href: "/ai-news" },
+    { label: article.title },
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.seoTitle || article.title,
+    description: seoDescription,
+    image: absoluteUrl(image),
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt || article.publishedAt,
+    author: { "@type": "Person", name: article.author },
+    mainEntityOfPage: absoluteUrl(`/articles/${article.slug}`),
+  };
 
   return (
     <div className="min-h-screen bg-white">
-      <Helmet>
-        <title>{seoTitle} | {brand.articleTitleSuffix}</title>
-        <meta name="description" content={seoDescription} />
-        <meta property="og:title" content={seoTitle} />
-        <meta property="og:description" content={seoDescription} />
-        <meta property="og:image" content={ogImage} />
-        <meta property="og:url" content={pageUrl} />
-        <meta property="og:type" content="article" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={ogImage} />
-      </Helmet>
+      <SeoHead
+        title={seoTitle}
+        description={seoDescription}
+        path={`/articles/${article.slug}`}
+        image={image}
+        type="article"
+        jsonLd={jsonLd}
+      />
 
       <section className="relative bg-[#1B2A5E] h-[300px] md:h-[420px] overflow-hidden">
         <img
@@ -69,6 +89,7 @@ export default function ArticleDetail() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1E] via-[#0A0F1E]/40 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0">
           <div className="max-w-[1280px] mx-auto px-4 pb-8 md:pb-12">
+            <Breadcrumbs items={breadcrumbItems} className="mb-4" />
             <Link
               to="/ai-news"
               className="inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-white mb-4 transition-colors"

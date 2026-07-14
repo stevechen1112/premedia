@@ -1,8 +1,10 @@
-const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://premierbiz.com.tw';
+const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://premierbiz.com.tw').replace(/\/$/, '');
 
+/** Prefer configured canonical host (avoids www duplication). */
 export function absoluteUrl(url) {
-  if (!url) return '';
+  if (!url) return SITE_URL;
   if (/^https?:\/\//i.test(url)) return url;
-  const base = typeof window !== 'undefined' ? window.location.origin : SITE_URL.replace(/\/$/, '');
-  return `${base}${url.startsWith('/') ? url : `/${url}`}`;
+  return `${SITE_URL}${url.startsWith('/') ? url : `/${url}`}`;
 }
+
+export { SITE_URL };

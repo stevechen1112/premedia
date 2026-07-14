@@ -81,6 +81,7 @@ model Video {
   status         PublishStatus @default(draft)
   publishAt      DateTime?
   publishedAt    DateTime?
+  displayPublishedAt String?
   seoTitle       String?
   seoDescription String?
   ogImage        String?
@@ -144,6 +145,7 @@ model Consultation {
   name      String
   email     String
   phone     String?
+  source    String             @default("general-consult")
   message   String
   notes     String?
   status    ConsultationStatus @default(new)

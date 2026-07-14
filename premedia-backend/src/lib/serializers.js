@@ -29,6 +29,7 @@ export function serializeArticle(article, { includeContent = false, normalizeCon
     coverImage: article.coverImage,
     author: article.author,
     publishedAt: formatDate(article.publishedAt),
+    updatedAt: formatDate(article.updatedAt),
     seoTitle: article.seoTitle,
     seoDescription: article.seoDescription,
     ogImage: article.ogImage,
@@ -44,6 +45,7 @@ export function serializeArticle(article, { includeContent = false, normalizeCon
 }
 
 export function serializeVideo(video) {
+  const publishedAt = formatDate(video.publishedAt);
   return {
     id: video.id,
     slug: video.slug,
@@ -52,7 +54,8 @@ export function serializeVideo(video) {
     videoUrl: video.videoUrl,
     duration: video.duration,
     views: video.views,
-    publishedAt: formatDate(video.publishedAt),
+    publishedAt,
+    displayPublishedAt: video.displayPublishedAt || publishedAt,
     seoTitle: video.seoTitle,
     seoDescription: video.seoDescription,
     ogImage: video.ogImage,

@@ -1,5 +1,6 @@
 import VideoCard from "@/components/cards/VideoCard";
 import Sidebar from "@/components/shared/Sidebar";
+import SeoHead from "@/components/shared/SeoHead";
 import { useVideos, useSiteContent } from "@/hooks/useContent";
 import { DEFAULT_SITE_CONTENT } from "@/lib/siteContent";
 
@@ -7,9 +8,15 @@ export default function Videos() {
   const { data: videos = [], isLoading, isError } = useVideos();
   const { data: sc = DEFAULT_SITE_CONTENT } = useSiteContent();
   const page = sc.videosPage;
+  const brand = sc.brand;
 
   return (
     <div className="min-h-screen bg-white">
+      <SeoHead
+        title={`${page.heroTitle} | ${brand.siteName}`}
+        description={page.metaDescription || brand.metaDescription}
+        path="/videos"
+      />
       <section className="bg-[#1B2A5E] py-12 md:py-16">
         <div className="max-w-[1280px] mx-auto px-4">
           <span className="text-[10px] font-bold text-[#E85D2C] tracking-[0.3em] uppercase block mb-3">

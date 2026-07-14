@@ -49,6 +49,7 @@ export default function Videos() {
                 <th>標題</th>
                 <th>狀態</th>
                 <th>發布日 / 排程</th>
+                <th>前台顯示日</th>
                 <th>觀看</th>
                 <th></th>
               </tr>
@@ -63,6 +64,7 @@ export default function Videos() {
                       ? new Date(v.publishAt).toLocaleString('zh-TW', { hour12: false })
                       : v.publishedAt || '—'}
                   </td>
+                  <td>{v.displayPublishedAt || v.publishedAt || '—'}</td>
                   <td>{v.views}</td>
                   <td style={{ textAlign: 'right' }}>
                     {v.status === 'published' && (

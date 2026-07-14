@@ -1,5 +1,12 @@
 import { normalizeRichContent } from './richContent.js';
 
+function styleObjectToString(style) {
+  return Object.entries(style)
+    .filter(([, value]) => value !== undefined && value !== null && value !== '')
+    .map(([key, value]) => `${key}: ${value};`)
+    .join(' ');
+}
+
 function getLineBounds(text, index) {
   const start = text.lastIndexOf('\n', index - 1) + 1;
   const endIndex = text.indexOf('\n', index);
@@ -22,6 +29,11 @@ function wrapSelection(text, start, end, before, after, placeholder = '文字') 
   const cursorStart = start + before.length;
   const cursorEnd = cursorStart + selected.length;
   return { next, cursorStart, cursorEnd };
+}
+
+export function applyInlineStyle(text, start, end, style, placeholder = '文字') {
+  const styleAttr = styleObjectToString(style);
+  return wrapSelection(text, start, end, `<span style="${styleAttr}">`, '</span>', placeholder);
 }
 
 function wrapLineAsTag(text, start, end, tag, { replaceHeading = false } = {}) {
@@ -94,50 +106,15 @@ export function applyMarkdownAction(action, text, selectionStart, selectionEnd) 
     case 'h3':
       return wrapLineAsTag(text, selectionStart, selectionEnd, 'h3', { replaceHeading: true });
     case 'size-body':
-      return wrapSelection(
-        text,
-        selectionStart,
-        selectionEnd,
-        '<span style="font-size: 18px;">',
-        '</span>',
-        '正文',
-      );
+      return applyInlineStyle(text, selectionStart, selectionEnd, { 'font-size': '18px' }, '正文');
     case 'size-sm':
-      return wrapSelection(
-        text,
-        selectionStart,
-        selectionEnd,
-        '<span style="font-size: 14px;">',
-        '</span>',
-        '小字',
-      );
+      return applyInlineStyle(text, selectionStart, selectionEnd, { 'font-size': '14px' }, '小字');
     case 'size-lg':
-      return wrapSelection(
-        text,
-        selectionStart,
-        selectionEnd,
-        '<span style="font-size: 36px;">',
-        '</span>',
-        '大標題',
-      );
+      return applyInlineStyle(text, selectionStart, selectionEnd, { 'font-size': '36px' }, '大標題');
     case 'color-orange':
-      return wrapSelection(
-        text,
-        selectionStart,
-        selectionEnd,
-        '<span style="color: #E85D2C;">',
-        '</span>',
-        '重點文字',
-      );
+      return applyInlineStyle(text, selectionStart, selectionEnd, { color: '#E85D2C' }, '重點文字');
     case 'color-navy':
-      return wrapSelection(
-        text,
-        selectionStart,
-        selectionEnd,
-        '<span style="color: #1B2A5E;">',
-        '</span>',
-        '重點文字',
-      );
+      return applyInlineStyle(text, selectionStart, selectionEnd, { color: '#1B2A5E' }, '重點文字');
     case 'ul':
       return wrapLinesAsList(text, selectionStart, selectionEnd, false);
     case 'ol':

@@ -20,7 +20,9 @@ export default function ImageField({ label, value, onChange, required }) {
     setError('');
     try {
       const res = await api.upload(file);
-      onChange(res.data.url);
+      // OG 欄位優先使用 1200×630 裁切；其餘用壓縮後主圖
+      const preferOg = /og/i.test(label || '');
+      onChange((preferOg && res.data.ogUrl) || res.data.url);
     } catch (err) {
       setError(err.message);
     } finally {

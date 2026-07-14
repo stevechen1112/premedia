@@ -15,6 +15,23 @@ import {
 } from '../lib/serializers.js';
 import { resolveArticlePublish, formatArticleForAdmin, formatVideoForAdmin, formatDatetimeLocalTaipei } from '../lib/articlePublish.js';
 import { sanitizeRichHtml } from '../lib/richContent.js';
+import { assertValidSlug } from '../lib/slug.js';
+
+function resolveSlug(body, existing) {
+  try {
+    if (!existing) {
+      return assertValidSlug(body.slug);
+    }
+    if (body.slug === undefined || body.slug === null || body.slug === '') {
+      return existing.slug;
+    }
+    const next = String(body.slug).trim();
+    if (next === existing.slug) return existing.slug;
+    return assertValidSlug(next);
+  } catch (err) {
+    throw err;
+  }
+}
 
 function resolvePublishedAt(body, existing) {
   if (body.publishedAt !== undefined && body.publishedAt !== null && body.publishedAt !== '') {
@@ -25,6 +42,18 @@ function resolvePublishedAt(body, existing) {
   }
   if (body.status === 'draft') return null;
   return existing?.publishedAt ?? null;
+}
+
+function resolveDisplayPublishedAt(body, existing) {
+  if (body.displayPublishedAt === undefined) return existing?.displayPublishedAt ?? null;
+  if (body.displayPublishedAt === null || body.displayPublishedAt === '') return null;
+  const normalized = String(body.displayPublishedAt).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(normalized)) {
+    const err = new Error('前台顯示發布日期格式無效');
+    err.statusCode = 400;
+    throw err;
+  }
+  return normalized;
 }
 
 export async function adminRoutes(fastify) {
@@ -81,6 +110,7 @@ export async function adminRoutes(fastify) {
     try {
       const file = await request.file();
       const result = await saveUpload(file);
+      // ImageField can optionally prefer OG crop via result.ogUrl
       return reply.code(201).send({ data: result });
     } catch (err) {
       return reply.code(400).send({ error: err.message || 'Upload failed' });
@@ -125,15 +155,17 @@ export async function adminRoutes(fastify) {
     if (!category) return reply.code(400).send({ error: 'Invalid categoryId' });
 
     let publishFields;
+    let slug;
     try {
       publishFields = resolveArticlePublish(body, null);
+      slug = resolveSlug(body, null);
     } catch (err) {
       return reply.code(err.statusCode || 400).send({ error: err.message });
     }
 
     const article = await prisma.article.create({
       data: {
-        slug: body.slug,
+        slug,
         categoryId: body.categoryId,
         title: body.title,
         excerpt: body.excerpt,
@@ -160,8 +192,10 @@ export async function adminRoutes(fastify) {
     if (!existing) return reply.code(404).send({ error: 'Article not found' });
 
     let publishFields;
+    let slug;
     try {
       publishFields = resolveArticlePublish(body, existing);
+      slug = resolveSlug(body, existing);
     } catch (err) {
       return reply.code(err.statusCode || 400).send({ error: err.message });
     }
@@ -169,7 +203,7 @@ export async function adminRoutes(fastify) {
     const article = await prisma.article.update({
       where: { id: request.params.id },
       data: {
-        slug: body.slug ?? existing.slug,
+        slug,
         categoryId: body.categoryId ?? existing.categoryId,
         title: body.title ?? existing.title,
         excerpt: body.excerpt ?? existing.excerpt,
@@ -202,12 +236,18 @@ export async function adminRoutes(fastify) {
 
   fastify.post('/categories', async (request, reply) => {
     const { slug, name, description, sortOrder = 0, isActive = true, accentColor = '#E85D2C' } = request.body || {};
-    if (!slug?.trim() || !name?.trim()) {
+    if (!name?.trim()) {
       return reply.code(400).send({ error: 'Slug and name are required' });
+    }
+    let normalizedSlug;
+    try {
+      normalizedSlug = resolveSlug({ slug }, null);
+    } catch (err) {
+      return reply.code(err.statusCode || 400).send({ error: err.message });
     }
 
     const category = await prisma.category.create({
-      data: { slug: slug.trim(), name: name.trim(), description, sortOrder, isActive, accentColor },
+      data: { slug: normalizedSlug, name: name.trim(), description, sortOrder, isActive, accentColor },
     });
 
     return reply.code(201).send({ data: serializeCategory(category) });
@@ -218,10 +258,17 @@ export async function adminRoutes(fastify) {
     const existing = await prisma.category.findUnique({ where: { id: request.params.id } });
     if (!existing) return reply.code(404).send({ error: 'Category not found' });
 
+    let slug;
+    try {
+      slug = resolveSlug(body, existing);
+    } catch (err) {
+      return reply.code(err.statusCode || 400).send({ error: err.message });
+    }
+
     const category = await prisma.category.update({
       where: { id: request.params.id },
       data: {
-        slug: body.slug ?? existing.slug,
+        slug,
         name: body.name ?? existing.name,
         description: body.description ?? existing.description,
         sortOrder: body.sortOrder ?? existing.sortOrder,
@@ -269,21 +316,26 @@ export async function adminRoutes(fastify) {
   fastify.post('/videos', async (request, reply) => {
     const body = request.body || {};
     let publishFields;
+    let displayPublishedAt;
+    let slug;
     try {
       publishFields = resolveArticlePublish(body, null);
+      displayPublishedAt = resolveDisplayPublishedAt(body, null);
+      slug = resolveSlug(body, null);
     } catch (err) {
       return reply.code(err.statusCode || 400).send({ error: err.message });
     }
 
     const video = await prisma.video.create({
       data: {
-        slug: body.slug,
+        slug,
         title: body.title,
         thumbnail: body.thumbnail,
         videoUrl: body.videoUrl || null,
         duration: body.duration,
         views: body.views ?? 0,
         ...publishFields,
+        displayPublishedAt,
         seoTitle: body.seoTitle || body.title,
         seoDescription: body.seoDescription,
         ogImage: body.ogImage || body.thumbnail,
@@ -300,8 +352,12 @@ export async function adminRoutes(fastify) {
     if (!existing) return reply.code(404).send({ error: 'Video not found' });
 
     let publishFields;
+    let displayPublishedAt;
+    let slug;
     try {
       publishFields = resolveArticlePublish(body, existing);
+      displayPublishedAt = resolveDisplayPublishedAt(body, existing);
+      slug = resolveSlug(body, existing);
     } catch (err) {
       return reply.code(err.statusCode || 400).send({ error: err.message });
     }
@@ -309,13 +365,14 @@ export async function adminRoutes(fastify) {
     const video = await prisma.video.update({
       where: { id: request.params.id },
       data: {
-        slug: body.slug ?? existing.slug,
+        slug,
         title: body.title ?? existing.title,
         thumbnail: body.thumbnail ?? existing.thumbnail,
         videoUrl: body.videoUrl !== undefined ? (body.videoUrl || null) : existing.videoUrl,
         duration: body.duration ?? existing.duration,
         views: body.views ?? existing.views,
         ...publishFields,
+        displayPublishedAt,
         seoTitle: body.seoTitle ?? existing.seoTitle,
         seoDescription: body.seoDescription ?? existing.seoDescription,
         ogImage: body.ogImage ?? existing.ogImage,
@@ -345,9 +402,15 @@ export async function adminRoutes(fastify) {
 
   fastify.post('/courses', async (request, reply) => {
     const body = request.body || {};
+    let slug;
+    try {
+      slug = resolveSlug(body, null);
+    } catch (err) {
+      return reply.code(err.statusCode || 400).send({ error: err.message });
+    }
     const course = await prisma.course.create({
       data: {
-        slug: body.slug,
+        slug,
         title: body.title,
         description: body.description,
         image: body.image,
@@ -369,10 +432,17 @@ export async function adminRoutes(fastify) {
     const existing = await prisma.course.findUnique({ where: { id: request.params.id } });
     if (!existing) return reply.code(404).send({ error: 'Course not found' });
 
+    let slug;
+    try {
+      slug = resolveSlug(body, existing);
+    } catch (err) {
+      return reply.code(err.statusCode || 400).send({ error: err.message });
+    }
+
     const course = await prisma.course.update({
       where: { id: request.params.id },
       data: {
-        slug: body.slug ?? existing.slug,
+        slug,
         title: body.title ?? existing.title,
         description: body.description ?? existing.description,
         image: body.image ?? existing.image,
@@ -408,9 +478,15 @@ export async function adminRoutes(fastify) {
 
   fastify.post('/solutions', async (request, reply) => {
     const body = request.body || {};
+    let slug;
+    try {
+      slug = resolveSlug(body, null);
+    } catch (err) {
+      return reply.code(err.statusCode || 400).send({ error: err.message });
+    }
     const solution = await prisma.solution.create({
       data: {
-        slug: body.slug,
+        slug,
         title: body.title,
         subtitle: body.subtitle,
         description: body.description,
@@ -432,10 +508,17 @@ export async function adminRoutes(fastify) {
     const existing = await prisma.solution.findUnique({ where: { id: request.params.id } });
     if (!existing) return reply.code(404).send({ error: 'Solution not found' });
 
+    let slug;
+    try {
+      slug = resolveSlug(body, existing);
+    } catch (err) {
+      return reply.code(err.statusCode || 400).send({ error: err.message });
+    }
+
     const solution = await prisma.solution.update({
       where: { id: request.params.id },
       data: {
-        slug: body.slug ?? existing.slug,
+        slug,
         title: body.title ?? existing.title,
         subtitle: body.subtitle ?? existing.subtitle,
         description: body.description ?? existing.description,
