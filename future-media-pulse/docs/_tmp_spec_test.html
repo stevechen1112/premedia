@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>seo-frontend-article-change-spec-2026-07-14</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1 id="pre-media-文章前台-seo-變更規格逐篇-beforeafter學習說明">PRE
+MEDIA 文章前台 SEO 變更規格（逐篇 Before／After＋學習說明）</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件日期</td>
+<td>2026-07-14（學習說明補強同日）</td>
+</tr>
+<tr>
+<td>資料基準</td>
+<td>生產環境 23 篇已發布文章</td>
+</tr>
+<tr>
+<td>文件用途</td>
+<td>審核「會改什麼」＋說明「為什麼這樣改」；<strong>尚未套用前台</strong></td>
+</tr>
+<tr>
+<td>實作階段</td>
+<td>下一階段（Phase 2b+）</td>
+</tr>
+<tr>
+<td>核心原則</td>
+<td>一頁一主詞；週報不搶常青教學詞；只連向真正相關內容</td>
+</tr>
+<tr>
+<td>怎麼讀</td>
+<td>先讀「學習導讀」→ 再看逐篇的 <strong>為什麼這樣改</strong> →
+最後才看 Before／After 字句</td>
+</tr>
+</tbody>
+</table>
+<h2 id="學習導讀為什麼-seo-要這樣改先讀這段">學習導讀｜為什麼 SEO
+要這樣改（先讀這段）</h2>
+<p>這次大改不是「把關鍵字塞進標題」而已。你可以把搜尋引擎想成一個很忙的圖書館員：它要在一秒內判斷「這頁在回答什麼問題」，並決定要不要把這頁排到搜尋結果前面。我們改的每一項，都是在幫它更快、更準地做這件事。</p>
+<h3 id="五種改動各自解決什麼問題">五種改動各自解決什麼問題</h3>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 55%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>改什麼</th>
+<th>使用者／Google 看得到嗎</th>
+<th>為什麼要改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary 關鍵字</strong></td>
+<td>間接（透過標題、首段、內文）</td>
+<td>一頁只回答一個主要搜尋意圖。若兩頁搶同一主詞，Google
+不知道該推哪頁，兩邊都變弱（這叫 <strong>keyword
+cannibalization／關鍵字互搶</strong>）。</td>
+</tr>
+<tr>
+<td><strong>顯示標題／H1</strong></td>
+<td>前台列表＋文章頁大標</td>
+<td>H1
+是頁面主題的「正式宣告」。標題太長、太文青、或主詞放後面，人類與爬蟲都較難一眼抓到主題。</td>
+</tr>
+<tr>
+<td><strong>SEO Title</strong></td>
+<td>搜尋結果藍字連結（可與 H1 略不同）</td>
+<td>搜尋結果空間有限（約 50–60
+字）。超過會被截斷；截斷點若落在主詞後面，點擊率會掉。</td>
+</tr>
+<tr>
+<td><strong>SEO Description</strong></td>
+<td>搜尋結果灰字摘要</td>
+<td>不一定直接影響排名，但影響「要不要點進來」。應含主詞＋利益點，單行、可讀。換行與「未來…」這類截斷會顯得不專業。</td>
+</tr>
+<tr>
+<td><strong>首段</strong></td>
+<td>文章開頭＋爬蟲常抽摘要</td>
+<td>Google
+很看重頁面開頭是否快速對題。首段若不出現主詞、或先講故事太久，主題訊號會變弱。</td>
+</tr>
+<tr>
+<td><strong>內鏈</strong></td>
+<td>文章內可點連結</td>
+<td>告訴
+Google「這幾頁主題相關」；也把讀者從新聞／產品文導向你真正想排名的常青頁（pillar）。硬塞無關連結沒幫助，還傷體驗。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-是什麼為什麼週報不能搶ai-agent-是什麼">Tier
+是什麼？為什麼週報不能搶「AI Agent 是什麼」</h3>
+<ul>
+<li><strong>Tier 1／2（常青）</strong>：長期都有人搜，例如「AI Agent
+是什麼」「企業導入 AI Agent」。這些頁值得反覆優化、累積內鏈。</li>
+<li><strong>Tier 3（產品）</strong>：Claude Cowork、Copilot Cowork
+等。有搜尋量，但產品生命週期短，標題要含產品名，不要硬搶通用 Agent
+定義詞。</li>
+<li><strong>Tier 4（週報／事件）</strong>：本週新聞、Fable 5
+暫停等。流量來得快去得也快。若週報標題寫成「AI Agent
+是什麼」，會跟教學頁互搶，結果兩邊都排不好。</li>
+</ul>
+<h3 id="三個你這次一定要記住的判斷句">三個你這次一定要記住的判斷句</h3>
+<ol type="1">
+<li><strong>先問：這頁要成為哪個搜尋問題的標準答案？</strong> → 那就是
+Primary。<br />
+</li>
+<li><strong>標題與首段必須讓人 3 秒內看出答案方向。</strong><br />
+</li>
+<li><strong>內鏈是把流量與權重「導向你想養大的頁」，不是裝飾。</strong></li>
+</ol>
+<hr />
+<h2 id="這一階段會改哪些前台訊號">0. 這一階段會改哪些前台訊號</h2>
+<p>每篇文章最多涉及以下五類變更：</p>
+<ol type="1">
+<li><strong>顯示標題／H1</strong>：文章頁與列表卡片可見。</li>
+<li><strong>SEO Title</strong>：Google 搜尋結果與瀏覽器標題；盡量不超過
+55 字。</li>
+<li><strong>SEO Description</strong>：Google／社群摘要；統一為單行、約
+70–110 字。</li>
+<li><strong>首段</strong>：最小幅度補入主關鍵字與搜尋意圖，不整篇重寫。</li>
+<li><strong>內鏈</strong>：在語意相符的段落加入 2–4
+條，不做無關鍵字硬塞。</li>
+</ol>
+<blockquote>
+<p><code>title</code>、H1
+與列表卡片目前共用文章標題，因此「顯示標題」一改會同時影響文章頁 H1
+與列表卡片。<code>seoTitle</code>、<code>seoDescription</code>
+則主要影響搜尋與分享預覽。</p>
+</blockquote>
+<h2 id="避免互搶的主力頁">1. 避免互搶的主力頁</h2>
+<table>
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 58%" />
+</colgroup>
+<thead>
+<tr>
+<th>主關鍵字</th>
+<th>唯一主力文章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Agent 是什麼</td>
+<td><code>/articles/what-is-ai-agent</code></td>
+</tr>
+<tr>
+<td>企業導入 AI Agent／AI Agent 導入流程</td>
+<td><code>/articles/enterprise-ai-agent-guide</code></td>
+</tr>
+<tr>
+<td>AI Agent 工作流程／AI 自動化工作流程</td>
+<td><code>/articles/ai-agent-enterprise-workflow</code></td>
+</tr>
+<tr>
+<td>Human in the loop／人機協作 AI</td>
+<td><code>/articles/human-in-the-loop-ai-agent</code></td>
+</tr>
+<tr>
+<td>Tool Use 是什麼</td>
+<td><code>/articles/what-is-ai-tool-use</code></td>
+</tr>
+<tr>
+<td>LLM 是什麼</td>
+<td><code>/articles/what-is-llm</code></td>
+</tr>
+<tr>
+<td>AI 上下文是什麼</td>
+<td><code>/articles/what-is-context</code></td>
+</tr>
+<tr>
+<td>企業 AI 導入 ROI</td>
+<td><code>/articles/ai-roi-challenge</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="逐篇-beforeafter">2. 逐篇 Before／After</h2>
+<h3
+id="gpt-5-6-vs-chatgpt-work">01｜<code>gpt-5-6-vs-chatgpt-work</code></h3>
+<p><strong>定位：需微調（Tier 4 事件／產品文，不搶「AI Agent vs
+ChatGPT」）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Primary 選產品比較詞，不選「AI Agent vs ChatGPT」：</strong>
+這篇比較的是 GPT-5.6 與 ChatGPT Work 兩項產品，不是通用「Agent 對
+ChatGPT」教學。若硬搶後者，會跟 <code>what-is-ai-agent</code>
+互搶，兩頁都變弱。</li>
+<li><strong>標題拿掉「一次看懂 OpenAI 這次更新」：</strong>
+「這次更新」是新聞口吻、時效短，且主詞被擠到前面後仍偏長。改成「功能與使用情境比較」直接對應搜尋意圖（比較型查詢）。</li>
+<li><strong>Description 縮短並具體化：</strong> Before
+列太多產品名（Sol／Terra／Luna／Chat／Codex），摘要變雜訊。After
+先講清楚「比什麼」，點擊動機更明確。</li>
+<li><strong>首段補評估者視角：</strong>
+讓進來的人立刻知道「這頁能幫我做產品選型」，不是另一篇產業評論。</li>
+<li><strong>內鏈邏輯：</strong> 產品文 → 定義頁／流程頁／Codex
+專文。讀者若卡住概念，有地方深讀；常青頁也收到權重。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：GPT-5.6 vs ChatGPT Work</li>
+<li>Secondary：ChatGPT Work、OpenAI Codex</li>
+<li>Before 顯示標題／SEO
+Title：<code>GPT-5.6 與 ChatGPT Work 差在哪？一次看懂 OpenAI 這次更新重點</code></li>
+<li>After
+顯示標題／H1：<code>GPT-5.6 與 ChatGPT Work 差在哪？功能與使用情境比較</code></li>
+<li>After SEO
+Title：<code>GPT-5.6 vs ChatGPT Work：功能與使用情境比較</code></li>
+<li>Before
+Description：<code>GPT-5.6 與 ChatGPT Work 有什麼不同？本文整理 GPT-5.6 Sol、Terra、Luna 的定位，以及 ChatGPT Work、Chat、Codex 的功能差異，帶你看懂 OpenAI 為什麼正從聊天工具走向完整工作平台。</code></li>
+<li>After
+Description：<code>比較 GPT-5.6 與 ChatGPT Work 的定位、版本與功能差異，並整理 Chat、Codex 和工作型 Agent 各自適合的使用情境。</code></li>
+<li>首段
+After：在第一段後新增：<code>如果你正評估工作型 AI，本篇會先釐清模型能力與工作型 Agent 的差別，再比較各產品適用情境。</code></li>
+<li>內鏈：
+<ul>
+<li>「工作型 agent」段落：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+<li>「可重複工作流程」段落：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+<li>「Chat、Codex」比較段落：<code>OpenAI Codex</code> →
+<code>/articles/openai-codex-update</code></li>
+</ul></li>
+</ul>
+<h3 id="ai-news-0706">02｜<code>ai-news-0706</code></h3>
+<p><strong>定位：需改（Tier 4 週報，縮短標題）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>這是週報（Tier 4）：</strong> 目標不是長期排名「AI Agent
+是什麼」，而是讓當期事件可讀、可分享，並把人導向深度文。</li>
+<li><strong>標題從 60+ 字砍到約 25 字：</strong>
+搜尋結果與手機列表會截斷；VOL 編號＋三個長事件名塞在一起，SERP
+幾乎只剩「VOL.005｜本週…」。縮短後主事件仍在，點擊率通常更好。</li>
+<li><strong>VOL 從 SEO Title 拿掉：</strong>
+系列編號對內部有用，對搜尋用戶幾乎無意義；改放內文或標籤即可。</li>
+<li><strong>Description 只留三件事：</strong> Before 是長句堆砌；After
+用「整理本週三項…」結構，掃讀更容易。</li>
+<li><strong>內鏈到深度文與 <code>/ai-news</code>：</strong>
+週報是入口，不是終點。OpenAI 細節 → 專文；成本討論 → ROI 文；列表 →
+<code>/ai-news</code>。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：本週 AI 新聞 2026/07/06</li>
+<li>Secondary：GPT-5.6、AI 成本</li>
+<li>Before 顯示標題／SEO
+Title：<code>VOL.005｜本週 AI 大小事：OpenAI 全面搶工作入口、AI 燒錢競賽連馬克思都開始踩煞車？反 AI 聲浪走上街頭</code></li>
+<li>After
+顯示標題／H1：<code>本週 AI：OpenAI 搶工作入口，AI 成本與反彈升高</code></li>
+<li>After SEO
+Title：<code>本週 AI 新聞：OpenAI 工作入口、成本與社會反彈</code></li>
+<li>Before
+Description：<code>這週 AI 最值得看的三件大事，不只是 OpenAI 一口氣推出 GPT-5.6、ChatGPT Work、GPT-Live，更包括大廠開始面對 AI 成本失控、連馬斯克旗下 Tesla 也傳出限制員工 AI 工具預算，以及舊金山街頭與全美地方社區對 AI 競賽和資料中心的反彈同步升高。</code></li>
+<li>After
+Description：<code>整理本週三項 AI 產業動態：OpenAI 推出 GPT-5.6 與 ChatGPT Work、企業開始控制 AI 成本，以及社會對 AI 競賽與資料中心的反彈。</code></li>
+<li>首段
+After：將開頭第一句改為：<code>本週 AI 新聞聚焦三條產業主線：工作入口、企業成本，以及 AI 基礎建設帶來的社會反彈。</code></li>
+<li>內鏈：
+<ul>
+<li>OpenAI 產品段：<code>GPT-5.6 與 ChatGPT Work 比較</code> →
+<code>/articles/gpt-5-6-vs-chatgpt-work</code></li>
+<li>AI 成本段：<code>企業 AI 導入 ROI</code> →
+<code>/articles/ai-roi-challenge</code></li>
+<li>文末延伸閱讀：<code>更多 AI 產業動態</code> →
+<code>/ai-news</code></li>
+</ul></li>
+</ul>
+<h3
+id="enterprise-ai-agent-guide">03｜<code>enterprise-ai-agent-guide</code></h3>
+<p><strong>定位：需微調（Tier 1 主力頁：企業導入 AI Agent）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>這是 Tier 1 商業頁：</strong> 「企業導入 AI
+Agent」商業意圖強（可能轉成諮詢／方案），必須清楚宣告。</li>
+<li><strong>Before 標題把主詞放後半：</strong> 前半是「和一般 AI
+工具有什麼不同」（比較／定義意圖），後半才是導入。Google
+與讀者可能以為這是定義文，跟 <code>what-is-ai-agent</code> 重疊。After
+把「企業導入 AI Agent」置前，頁面角色立刻分開。</li>
+<li><strong>Description 以「導入前該準備什麼」開場：</strong>
+對齊決策者搜尋語氣；並保留 vs ChatGPT／RPA 作為 secondary 覆蓋。</li>
+<li><strong>首段明確說「聚焦導入，不重複定義」：</strong>
+主動把定義任務讓給
+<code>what-is-ai-agent</code>，這是反互搶的寫作技巧。</li>
+<li><strong>內鏈形成決策路徑：</strong> 定義 → 流程 → 人機把關 →
+ROI。這是企業買家真實閱讀順序。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：企業導入 AI Agent</li>
+<li>Secondary：AI Agent 導入流程、AI Agent vs RPA</li>
+<li>Before 顯示標題／SEO
+Title：<code>AI Agent 和一般 AI 工具有什麼不同？企業導入 AI Agent 前要準備的 3 個條件</code></li>
+<li>After
+顯示標題／H1：<code>企業導入 AI Agent 指南：流程、資料與權限 3 個條件</code></li>
+<li>After SEO
+Title：<code>企業導入 AI Agent：流程、資料與權限完整指南</code></li>
+<li>Before
+Description：<code>AI Agent 和 ChatGPT、傳統自動化差在哪裡？本文透過企業工作情境，說明 企業導入 AI Agent 的適用流程與限制，以及導入前必須確認的流程、資料、權限與人工接管條件。</code></li>
+<li>After
+Description：<code>企業導入 AI Agent 前該準備什麼？從適用流程、資料可用性、系統權限到人工接管，整理導入步驟與 AI Agent、ChatGPT、RPA 的差異。</code></li>
+<li>首段
+After：將首段最後一句改為：<code>本文聚焦企業導入 AI Agent 的評估與導入流程，帶你確認流程、資料、權限與人工接管條件。</code></li>
+<li>內鏈：
+<ul>
+<li>首次解釋 Agent 處：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+<li>「哪些流程適合」段：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+<li>「人工接管」段：<code>Human in the loop</code> →
+<code>/articles/human-in-the-loop-ai-agent</code></li>
+<li>「評估效益」段或文末：<code>企業 AI 導入 ROI</code> →
+<code>/articles/ai-roi-challenge</code></li>
+</ul></li>
+</ul>
+<h3
+id="human-in-the-loop-ai-agent">04｜<code>human-in-the-loop-ai-agent</code></h3>
+<p><strong>定位：需微調（Tier 2 主力頁）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Primary 鎖定 HITL 概念詞：</strong>
+這是專業但仍有搜尋量的常青詞；同時用「人機協作 AI」「AI Agent 風險」當
+secondary 擴大覆蓋。</li>
+<li><strong>標題微調「為何需要人類把關」：</strong>
+把抽象縮寫翻成企業能理解的利益／風險語言，仍保留英文主詞（搜尋常混用中英）。</li>
+<li><strong>Description 補「權責與審核」：</strong> 企業搜尋 HITL
+常是因為資安／合規焦慮，不只好奇名詞。</li>
+<li><strong>首段點出「風險控制設計」：</strong>
+讓主題從「科普」升級成「治理方法」，與導入指南互補、不互搶定義。</li>
+<li><strong>內鏈：</strong> 定義頁補背景；導入指南補落地；Tool Use
+補「工具一開就有風險」的技術脈絡。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：Human in the loop</li>
+<li>Secondary：人機協作 AI、AI Agent 風險</li>
+<li>Before 顯示標題／SEO
+Title：<code>Human in the loop 是什麼？為什麼不能完全放手給 AI Agent？</code></li>
+<li>After
+顯示標題／H1：<code>Human in the loop 是什麼？AI Agent 為何需要人類把關</code></li>
+<li>After SEO
+Title：<code>Human in the loop 是什麼？AI Agent 人機協作指南</code></li>
+<li>Before
+Description：<code>Human-in-the-loop 是什麼？這篇用 AI 新手也能懂的方式，帶你看懂為什麼 AI 越會做事，越需要人類在關鍵步驟介入、確認與負責。</code></li>
+<li>After
+Description：<code>Human in the loop 是什麼？認識人機協作 AI 的設計方式、適合人工介入的高風險節點，以及企業使用 AI Agent 時的權責與審核原則。</code></li>
+<li>首段
+After：在第一段後新增：<code>Human in the loop 是企業控制 AI Agent 風險的重要設計，讓人類在關鍵節點保留確認與決策權。</code></li>
+<li>內鏈：
+<ul>
+<li>首次出現 AI Agent：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+<li>「高風險動作」段：<code>企業導入 AI Agent 的權限與接管條件</code> →
+<code>/articles/enterprise-ai-agent-guide</code></li>
+<li>「工具執行」段：<code>Tool Use 是什麼</code> →
+<code>/articles/what-is-ai-tool-use</code></li>
+</ul></li>
+</ul>
+<h3
+id="claude-fable-5-redeployment">05｜<code>claude-fable-5-redeployment</code></h3>
+<p><strong>定位：可維持主題，僅精簡（Tier 4 事件文）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>事件文精簡即可，不必大改主題：</strong> Primary
+就是產品事件名「Claude Fable 5」。</li>
+<li><strong>標題刪「一次看懂」等填充語：</strong>
+不增加資訊量，卻佔字數。保留「暫停原因與安全限制」才是搜尋者真正想知道的。</li>
+<li><strong>Description 去掉過長機制清單：</strong> Before 把
+Mythos、safeguards、fallback 全塞進摘要；After 仍覆蓋但更可讀。</li>
+<li><strong>首段區分「能力 vs 政策」：</strong>
+幫讀者建立閱讀框架，也降低誤解成「模型大升級」的期待。</li>
+<li><strong>內鏈到 HITL 與當期週報：</strong> 事件 → 治理概念；事件 →
+週報脈絡。不連到「AI Agent 是什麼」以免事件文搶教學詞。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：Claude Fable 5</li>
+<li>Secondary：Claude Fable 5 重新部署、AI 安全限制</li>
+<li>Before 顯示標題／SEO
+Title：<code>Claude Fable 5 重新部署，一次看懂暫停原因、模型能力與安全限制</code></li>
+<li>After
+顯示標題／H1：<code>Claude Fable 5 重新部署：暫停原因與安全限制</code></li>
+<li>After SEO
+Title：<code>Claude Fable 5 重新部署：原因、能力與安全限制</code></li>
+<li>Before
+Description：<code>Claude Fable 5 為什麼發布後被暫停，又在 2026 年 7 月重新部署？本文整理 Fable 5 與 Mythos 5 差異、官方時間線、safeguards 更新、Opus 4.8 fallback 機制，以及使用者實際可能感受到的改變。</code></li>
+<li>After
+Description：<code>Claude Fable 5 為何發布後暫停又重新部署？整理官方時間線、與 Mythos 5 的差異、安全分類器及 fallback 機制的更新。</code></li>
+<li>首段
+After：不改敘事；在時間線前新增：<code>以下依時間線整理事件，並區分模型能力與安全政策兩種變化。</code></li>
+<li>內鏈：
+<ul>
+<li>「人工把關／風險」段：<code>Human in the loop</code> →
+<code>/articles/human-in-the-loop-ai-agent</code></li>
+<li>文末事件背景：<code>本週 AI：Fable 5 重新開放</code> →
+<code>/articles/ai-news-0629</code></li>
+</ul></li>
+</ul>
+<h3 id="ai-news-0629">06｜<code>ai-news-0629</code></h3>
+<p><strong>定位：需改（Tier 4 週報，縮短標題）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>與其他週報同一套規則：</strong> 縮標題、去
+VOL、三主題、導向深度文。</li>
+<li><strong>為什麼連 Fable 5 專文而不是定義文：</strong>
+當期最大事件已有深度文，週報應分流到專文，避免週報自己變成「Fable 5
+百科」。</li>
+<li><strong>Codex 連產品文：</strong> 硬體／Codex Micro
+屬於產品線延伸，給專文承接長期搜尋。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：本週 AI 新聞 2026/06/29</li>
+<li>Secondary：Claude Fable 5、AI 算力、Codex</li>
+<li>Before 顯示標題／SEO
+Title：<code>VOL.004｜本週 AI 大小事：Claude Fable 5 重新開放、Meta 想出租算力、OpenAI 推出開發者硬體配件</code></li>
+<li>After
+顯示標題／H1：<code>本週 AI：Fable 5 回歸、Meta 算力與 Codex Micro</code></li>
+<li>After SEO
+Title：<code>本週 AI 新聞：Fable 5、Meta 算力與 Codex Micro</code></li>
+<li>Before
+Description：<code>本週最值得看的三件 AI 大事，不是單純哪家又發新產品，而是產業規則正在變。Anthropic 的 Fable 5 顯示前沿模型要先過治理這一關；Meta 傳出出租 AI 算力代表基建軍備賽開始轉向變現；OpenAI 的 Codex Micro 則透露 AI 工具競爭正延伸到工作流入口。</code></li>
+<li>After
+Description：<code>本週 AI 新聞整理 Claude Fable 5 重新開放、Meta 算力變現與 Codex Micro，觀察模型治理、AI 基建與工作流程入口三條產業主線。</code></li>
+<li>首段
+After：將第一句改為：<code>本週 AI 新聞聚焦模型治理、算力變現與工作流程入口三條產業主線。</code></li>
+<li>內鏈：
+<ul>
+<li>Fable 5 段：<code>Claude Fable 5 重新部署完整整理</code> →
+<code>/articles/claude-fable-5-redeployment</code></li>
+<li>Codex 段：<code>OpenAI Codex 團隊工作台</code> →
+<code>/articles/openai-codex-update</code></li>
+<li>文末：<code>更多 AI 產業動態</code> → <code>/ai-news</code></li>
+</ul></li>
+</ul>
+<h3
+id="ai-agent-enterprise-workflow">07｜<code>ai-agent-enterprise-workflow</code></h3>
+<p><strong>定位：需微調（Tier 1 主力頁：AI Agent 工作流程）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Before 標題像口號，不像搜尋查詢：</strong> 「不要只跟 AI
+聊天」有傳播力，但搜尋量與意圖對齊較弱。人們較常搜「AI Agent
+工作流程／自動化流程」。</li>
+<li><strong>把 Primary 放到標題最前：</strong>
+這頁的角色是「怎麼設計流程」，不是「Agent
+定義」也不是「要不要導入」。三頁分工：定義／導入／流程。</li>
+<li><strong>Description 問句開頭「如何設計」：</strong> 對齊 how-to
+意圖；並點出產業案例，提高點擊。</li>
+<li><strong>首段直接說「本文聚焦工作流程」：</strong>
+再次用文案邊界防互搶。</li>
+<li><strong>內鏈四向：</strong> 定義、導入、Tool Use、HITL——剛好組成
+Agent 落地的技術＋治理拼圖。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：AI Agent 工作流程</li>
+<li>Secondary：AI 自動化工作流程、AI Agent 應用</li>
+<li>Before 顯示標題／SEO
+Title：<code>不要只跟 AI 聊天，企業如何用 AI Agent 讓 AI 開始做事</code></li>
+<li>After
+顯示標題／H1：<code>AI Agent 工作流程：企業如何讓 AI 從聊天走向執行</code></li>
+<li>After SEO
+Title：<code>AI Agent 工作流程：企業從聊天走向自動化執行</code></li>
+<li>Before
+Description：<code>AI Agent 不只會回答問題，還能串接工具、查詢資料並執行流程。本文用企業客服、製造與金融情境，說明 AI Agent 和聊天型 AI 的差異，以及企業導入第一步該怎麼選。</code></li>
+<li>After
+Description：<code>AI Agent 工作流程如何設計？用客服、製造與金融案例說明 AI 如何串接工具、查詢資料、執行任務，以及企業挑選第一條自動化流程的方法。</code></li>
+<li>首段
+After：在第一段後新增：<code>本文聚焦 AI Agent 工作流程，說明企業如何把資料、工具、規則與人工審核串成可執行的任務。</code></li>
+<li>內鏈：
+<ul>
+<li>首次解釋 Agent：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+<li>「企業第一步」段：<code>企業導入 AI Agent 指南</code> →
+<code>/articles/enterprise-ai-agent-guide</code></li>
+<li>「串接工具」段：<code>Tool Use 是什麼</code> →
+<code>/articles/what-is-ai-tool-use</code></li>
+<li>「風險／審核」段：<code>Human in the loop</code> →
+<code>/articles/human-in-the-loop-ai-agent</code></li>
+</ul></li>
+</ul>
+<h3 id="what-is-ai-tool-use">08｜<code>what-is-ai-tool-use</code></h3>
+<p><strong>定位：需微調（Tier 2 主力頁）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>保留「Tool Use 是什麼」定義結構：</strong>
+這是正確的常青句型（What is X）。</li>
+<li><strong>後半從口號改成機制說明：</strong>
+「才能真的開始幫你做事」情緒好但資訊少；「呼叫工具與
+API」對齊真實搜尋／學習目標。</li>
+<li><strong>Description 補 API／function calling：</strong>
+進階讀者會用這些詞搜；同時仍白話解釋。</li>
+<li><strong>首段點明「是 Agent 的能力元件，不是 Agent 本體」：</strong>
+防止這頁被誤當成 Agent 定義頁。</li>
+<li><strong>內鏈到 Context：</strong> Tool Use
+常要讀檔／查資料，上下文品質直接影響工具呼叫成敗——這是概念叢集，不是硬塞。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：Tool Use 是什麼</li>
+<li>Secondary：AI 工具使用、function calling</li>
+<li>Before 顯示標題／SEO
+Title：<code>Tool Use 是什麼？你的 AI 要會用工具，才能真的開始幫你做事</code></li>
+<li>After
+顯示標題／H1：<code>Tool Use 是什麼？AI 如何呼叫工具完成任務</code></li>
+<li>After SEO
+Title：<code>Tool Use 是什麼？AI 呼叫工具與 API 的入門指南</code></li>
+<li>Before
+Description：<code>Tool Use 是什麼？這篇用 AI 新手也能懂的方式，帶你理解 AI 為什麼不能只會聊天，還要會查資料、讀文件、叫工具，才有機會真的完成任務。</code></li>
+<li>After
+Description：<code>Tool Use 是什麼？說明 AI 如何透過 API 與 function calling 查資料、讀文件和執行功能，以及導入工具使用時的權限與安全原則。</code></li>
+<li>首段
+After：將第二段改為：<code>Tool Use（工具使用）讓 AI 能呼叫外部資料與功能，是 AI Agent 從回答問題走向完成任務的關鍵能力。</code></li>
+<li>內鏈：
+<ul>
+<li>「AI Agent」說明：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+<li>「組合流程」段：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+<li>「權限／高風險」段：<code>Human in the loop</code> →
+<code>/articles/human-in-the-loop-ai-agent</code></li>
+<li>「讀取背景資料」段：<code>AI Context 是什麼</code> →
+<code>/articles/what-is-context</code></li>
+</ul></li>
+</ul>
+<h3
+id="claude-tag-slack-ai-agent">09｜<code>claude-tag-slack-ai-agent</code></h3>
+<p><strong>定位：需微調（Tier 3 產品文）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Primary 是產品名 Claude Tag：</strong>
+產品文必須讓產品名可被搜到；「這代表什麼」太虛。</li>
+<li><strong>標題加上「Slack 團隊型 AI Agent」：</strong>
+補使用場景與品類，長尾搜尋（Slack AI agent）較容易對上，但仍不搶通用「AI
+Agent 是什麼」。</li>
+<li><strong>首段標明「產品案例，非通用教學」：</strong>
+主動降權通用意圖，保護定義頁。</li>
+<li><strong>內鏈 Claude Cowork：</strong>
+同品牌產品線互連，方便比較選型。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：Claude Tag</li>
+<li>Secondary：Slack AI Agent、團隊型 AI Agent</li>
+<li>Before 顯示標題／SEO
+Title：<code>Claude Tag 是什麼？ Anthropic 把 AI agent 放進 Slack，這代表什麼？</code></li>
+<li>After
+顯示標題／H1：<code>Claude Tag 是什麼？Slack 團隊型 AI Agent 完整解析</code></li>
+<li>After SEO
+Title：<code>Claude Tag 是什麼？Slack 團隊型 AI Agent 解析</code></li>
+<li>Before
+Description：<code>Claude Tag 是 Anthropic 推出的 Slack 團隊型 AI agent，讓團隊可以在頻道中 @Claude 並委派任務。這文用白話解析 Claude Tag 和一般聊天機器人、Claude in Slack 的差異，以及企業導入前該注意的權限與適用情境。</code></li>
+<li>After
+Description：<code>Claude Tag 是 Anthropic 推出的 Slack 團隊型 AI Agent。本文比較它與聊天機器人、Claude in Slack 的差異，並整理適用情境與權限風險。</code></li>
+<li>首段
+After：在第一段後新增：<code>它屬於產品型 Agent 應用案例，重點在多人協作、工作脈絡與任務推進，而非一般問答。</code></li>
+<li>內鏈：
+<ul>
+<li>首次出現 Agent：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+<li>「團隊工作台」段：<code>Claude Cowork</code> →
+<code>/articles/what-is-claude-cowork</code></li>
+<li>「權限」段：<code>Human in the loop</code> →
+<code>/articles/human-in-the-loop-ai-agent</code></li>
+</ul></li>
+</ul>
+<h3 id="ai-news-0622">10｜<code>ai-news-0622</code></h3>
+<p><strong>定位：需改（Tier 4 週報，縮短標題）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>週報標準作業：</strong> 縮短、三主題、不塞教學主詞。</li>
+<li><strong>內鏈 HITL／ROI：</strong>
+本週主題是監管與成本——對應治理與成效頁，比連定義頁更貼題。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：本週 AI 新聞 2026/06/22</li>
+<li>Secondary：AI 模型監管、Gemini、AI 成本</li>
+<li>Before 顯示標題／SEO
+Title：<code>VOL.003｜本週 AI 大小事：最強模型先過白宮、Gemini 3.5 Pro 踩煞車？AI 成本開始轉嫁到你身上</code></li>
+<li>After
+顯示標題／H1：<code>本週 AI：模型監管、Gemini 延後與 AI 成本外溢</code></li>
+<li>After SEO
+Title：<code>本週 AI 新聞：模型監管、Gemini 延後與成本外溢</code></li>
+<li>Before
+Description：<code>AI 產業動盪：最強模型面臨政策監管、Google 推遲 Gemini 3.5 Pro 與人才流失，AI 成本亦開始轉嫁消費者。帶您掌握 AI 從功能競賽轉向政策與成本角力的新階段</code></li>
+<li>After
+Description：<code>整理本週 AI 模型監管、Gemini 3.5 Pro 延後與人才變動，以及 AI 基建成本轉嫁消費者的趨勢，掌握政策與成本角力。</code></li>
+<li>首段
+After：將首句改為：<code>本週 AI 新聞顯示產業焦點正從功能競賽，轉向模型監管、人才穩定與成本外溢。</code></li>
+<li>內鏈：
+<ul>
+<li>模型安全段：<code>Human in the loop</code> →
+<code>/articles/human-in-the-loop-ai-agent</code></li>
+<li>成本段：<code>企業 AI 導入 ROI</code> →
+<code>/articles/ai-roi-challenge</code></li>
+<li>文末：<code>更多 AI 產業動態</code> → <code>/ai-news</code></li>
+</ul></li>
+</ul>
+<h3 id="ai-roi-challenge">11｜<code>ai-roi-challenge</code></h3>
+<p><strong>定位：需改（Tier 2 主力頁：企業 AI 導入 ROI）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Before 標題資訊過載：</strong>
+問句＋兩個百分比＋「該怎麼做」全塞，超過 55
+字，手機必截斷；百分比也容易過時。</li>
+<li><strong>After 改成「ROI 怎麼算／場景到驗收」：</strong>
+對齊決策搜尋（how to measure），比聳動統計更耐看、更常青。</li>
+<li><strong>百分比可留在內文當證據，不放標題：</strong>
+標題負責意圖，內文負責說服。</li>
+<li><strong>首段改「ROI 定義」＋去掉「你家特別爛」：</strong>
+前者建立專業框架；後者口吻傷品牌信任，也不利分享。</li>
+<li><strong>內鏈到流程／導入／solutions：</strong> ROI
+文的下一步通常是「怎麼做」與「找方案」，這是轉換路徑設計。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：企業 AI 導入 ROI</li>
+<li>Secondary：企業導入 AI、AI 導入成效</li>
+<li>Before
+顯示標題：<code>為什麼企業 AI 導入做不出 ROI？88% 企業在用，只有 6% 真的賺到，企業 AI 導入該怎麼做？</code></li>
+<li>Before SEO
+Title：<code>為什麼企業 AI導入做不出 ROI？88% 企業在用，只有 6% 真的賺到，企業 AI 導入該怎麼做？</code></li>
+<li>After
+顯示標題／H1：<code>企業 AI 導入 ROI 怎麼算？從場景選擇到成效驗收</code></li>
+<li>After SEO
+Title：<code>企業 AI 導入 ROI：場景選擇與成效驗收指南</code></li>
+<li>Before
+Description：<code>企業 AI 採用率高，卻常看不到 ROI？從全球與台灣數據解析 企業 AI 導入卡關原因，並提供中小企業可執行的流程檢核與改善方法。</code></li>
+<li>After
+Description：<code>企業 AI 導入為何看不到 ROI？從場景選擇、流程指標、試點週期與負責人制度，整理中小企業可執行的成效驗收方法。</code></li>
+<li>首段 After：
+<ul>
+<li>將首段第一句改為：<code>企業 AI 導入 ROI 不是看員工用了多少工具，而是看特定流程的時間、成本、品質或營收是否改善。</code></li>
+<li>將「這不是你家特別爛」改為：<code>這不是單一企業的問題，而是多數 AI 導入缺乏場景、流程與成效指標的共同現象。</code></li>
+</ul></li>
+<li>內鏈：
+<ul>
+<li>「先選流程」段：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+<li>「導入準備」段：<code>企業導入 AI Agent 指南</code> →
+<code>/articles/enterprise-ai-agent-guide</code></li>
+<li>文末 CTA：<code>AI 解決方案</code> → <code>/solutions</code></li>
+</ul></li>
+</ul>
+<h3 id="what-is-llm">12｜<code>what-is-llm</code></h3>
+<p><strong>定位：需改（Tier 2 主力頁：LLM 是什麼）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Before 標題後半搶到「如何讓 ChatGPT 符合答案」：</strong>
+那是提示工程／使用技巧意圖，會稀釋「LLM 是什麼」定義意圖。</li>
+<li><strong>After 回到定義＋原理：</strong>
+定義頁要先贏「是什麼」，技巧可當 secondary 或另開文。</li>
+<li><strong>首段把定義句提前：</strong> 很多原文先講使用情境才定義；SEO
+與教學都建議「先定義再展開」。</li>
+<li><strong>Description 去掉換行、補限制與 Context：</strong>
+單行、完整；並為內鏈到 Context／Tool Use 鋪路。</li>
+<li><strong>內鏈 Agent／Tool Use：</strong> 告訴讀者「LLM 之上還有
+Agent／工具」——這是主題叢集，不是離題。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：LLM 是什麼</li>
+<li>Secondary：大型語言模型是什麼、ChatGPT</li>
+<li>Before 顯示標題／SEO
+Title：<code>LLM 是什麼？怎麼樣能讓 ChatGPT 的回答都符合我想要的答案？</code></li>
+<li>After
+顯示標題／H1：<code>LLM 是什麼？大型語言模型如何生成答案</code></li>
+<li>After SEO
+Title：<code>LLM 是什麼？大型語言模型與 ChatGPT 入門指南</code></li>
+<li>Before
+Description：<code>LLM 是什麼？如何讓 ChatGPT 的回答符合你的期待？本文帶你搞懂大型語言模型，並學會設計有效任務，輕鬆駕馭 AI 聊天工具。</code></li>
+<li>After
+Description：<code>LLM 是什麼？用白話說明大型語言模型如何預測文字、它與 ChatGPT 的差異、常見限制，以及上下文為何會影響回答品質。</code></li>
+<li>首段 After：將 LLM
+定義句提前為首句：<code>LLM 是 Large Language Model 的縮寫，中文稱為大型語言模型，是 ChatGPT 等生成式 AI 的核心技術。</code></li>
+<li>內鏈：
+<ul>
+<li>「上下文」段：<code>Context 是什麼</code> →
+<code>/articles/what-is-context</code></li>
+<li>「LLM 與 Agent」延伸段：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+<li>「使用外部資料」段：<code>Tool Use 是什麼</code> →
+<code>/articles/what-is-ai-tool-use</code></li>
+</ul></li>
+</ul>
+<h3
+id="claude-design-update-0617">13｜<code>claude-design-update-0617</code></h3>
+<p><strong>定位：可維持主題，微調用語（Tier 3 產品文）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>產品更新文：保留產品名＋更新重點即可。</strong></li>
+<li><strong>「工作流」改「工作流程」：</strong> 用詞統一，和站內「AI
+Agent 工作流程」叢集一致，但不把本頁做成通用流程 pillar。</li>
+<li><strong>首段聲明「不是通用 Agent 教學」：</strong>
+防止產品更新文誤吸 Tier 1 流量期待。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：Claude Design</li>
+<li>Secondary：AI 設計工作流程</li>
+<li>Before 顯示標題／SEO
+Title：<code>Claude Design 更新四大重點，如何串聯設計工作流減少重工</code></li>
+<li>After
+顯示標題／H1：<code>Claude Design 更新 4 大重點：串聯設計工作流程</code></li>
+<li>After SEO
+Title：<code>Claude Design 更新：4 大功能與設計工作流程</code></li>
+<li>Before
+Description：<code>Anthropic 在 2026 年 6 月 17 日更新 Claude Design，重點不只是生成版型，而是把設計串成同一條工作流。這篇用白話帶你看懂 Claude Design 更新四大重點以及 Claude Design 如何把品牌一致的內容製作流程變快。</code></li>
+<li>After
+Description：<code>整理 Claude Design 四項更新：design system、Claude Code 交接、日常編修與多格式輸出，觀察 AI 如何減少設計工作流程重工。</code></li>
+<li>首段
+After：在第一段後新增：<code>本文聚焦 Claude Design 如何串聯設計工作流程，而不是把它包裝成通用 AI Agent 教學。</code></li>
+<li>內鏈：
+<ul>
+<li>「Claude Code／工作台」段：<code>Claude Cowork</code> →
+<code>/articles/what-is-claude-cowork</code></li>
+<li>「工作流程」段：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+</ul></li>
+</ul>
+<h3 id="ai-news-0615">14｜<code>ai-news-0615</code></h3>
+<p><strong>定位：需改（Tier 4 週報，縮短標題）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>週報標準作業。</strong> Before 的 title 與 seoTitle
+還不一致（VOL.002 vs 02期）——這本身就傷品牌一致性。</li>
+<li><strong>「Agent 安全」只當新聞主題，不當教學 Primary：</strong>
+安全細節導向 HITL 文；Siri 細節導向 Apple 專文。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：本週 AI 新聞 2026/06/15</li>
+<li>Secondary：Claude 管制、Siri AI、Agent 安全</li>
+<li>Before
+顯示標題：<code>VOL.002｜本週 AI 大小事：Claude 模型一推出就被管制、Siri 砍掉重練重新出發、Google 開始防範失控 Agent</code></li>
+<li>Before SEO
+Title：<code>02期｜本週 AI 大小事：Claude 模型一推出就被管制、Siri 砍掉重練重新出發、Google 開始防範失控 Agent</code></li>
+<li>After
+顯示標題／H1：<code>本週 AI：Claude 管制、Siri 重做與 Agent 安全</code></li>
+<li>After SEO
+Title：<code>本週 AI 新聞：Claude 管制、Siri 與 Agent 安全</code></li>
+<li>Before
+Description：<code>Claude 最強模型遭國安管制、Apple Siri AI 砍掉重練，以及 Google DeepMind 針對 AI Agent 的資安防範規劃。深入了解 AI 進入可控與戰略資源化的新階段。</code></li>
+<li>After
+Description：<code>整理本週 Claude 模型管制、Apple Siri AI 架構重做，以及 Google DeepMind 對自主 Agent 的安全規劃，觀察 AI 治理趨勢。</code></li>
+<li>首段
+After：將第一句改為：<code>本週 AI 新聞聚焦模型管制、系統級 AI 與自主 Agent 安全三條主線。</code></li>
+<li>內鏈：
+<ul>
+<li>Siri 段：<code>Siri AI 與 Apple Intelligence</code> →
+<code>/articles/apple-intelligence-siri-ai</code></li>
+<li>Agent 安全段：<code>Human in the loop</code> →
+<code>/articles/human-in-the-loop-ai-agent</code></li>
+<li>文末：<code>更多 AI 產業動態</code> → <code>/ai-news</code></li>
+</ul></li>
+</ul>
+<h3
+id="microsoft-copilot-cowork">15｜<code>microsoft-copilot-cowork</code></h3>
+<p><strong>定位：需微調（Tier 3 產品比較文）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Before 用「代表什麼？低 30%?」：</strong>
+問號＋未驗證成本宣稱當標題，SEO
+與信任都弱；成本數字應放內文並附條件。</li>
+<li><strong>After 走「是什麼＋vs Claude Cowork」：</strong>
+比較型搜尋明確，也服務選型讀者。</li>
+<li><strong>首段強調「不把官方宣稱當結論」：</strong>
+媒體站要建立可信度；這也是內容差異化。</li>
+<li><strong>內鏈 Claude Cowork／導入／流程：</strong>
+比較文必須能跳到對照產品與落地方法。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：Copilot Cowork</li>
+<li>Secondary：Copilot Cowork vs Claude Cowork、企業 AI Agent</li>
+<li>Before 顯示標題／SEO
+Title：<code>微軟推出 Copilot Cowork 代表什麼？平均成本比 Claude Cowork 低 30%?</code></li>
+<li>After
+顯示標題／H1：<code>Copilot Cowork 是什麼？與 Claude Cowork 功能比較</code></li>
+<li>After SEO
+Title：<code>Copilot Cowork vs Claude Cowork：功能與成本比較</code></li>
+<li>Before
+Description：<code>Copilot Cowork 在 2026 年 6 月 16 日正式上市。究竟它和一般 Copilot、Microsoft Scout有什麼不同？什麼讓它成為值得單獨關注的企業 agent 產品？</code></li>
+<li>After
+Description：<code>Copilot Cowork 是什麼？比較它與 Microsoft 365 Copilot、Scout、Claude Cowork 的任務能力、企業權限、稽核與成本差異。</code></li>
+<li>首段
+After：在官方公告後新增：<code>本文會分別比較產品定位、任務能力、企業治理與成本，不把官方宣稱直接當成導入結論。</code></li>
+<li>內鏈：
+<ul>
+<li>比較段：<code>Claude Cowork 完整介紹</code> →
+<code>/articles/what-is-claude-cowork</code></li>
+<li>「企業 agent」段：<code>企業導入 AI Agent 指南</code> →
+<code>/articles/enterprise-ai-agent-guide</code></li>
+<li>「長任務」段：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+</ul></li>
+</ul>
+<h3 id="ai-news-0608">16｜<code>ai-news-0608</code></h3>
+<p><strong>定位：需改（Tier 4 週報，縮短標題）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>週報標準作業；統一系列命名。</strong></li>
+<li><strong>ChatGPT 入口戰可連 Agent 定義：</strong>
+因為新聞談的是「從聊天變工作入口」——這正好是 Agent
+概念的入口故事，但仍用週報當導流，不把週報標題改成定義詞。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：本週 AI 新聞 2026/06/08</li>
+<li>Secondary：Siri AI、Amazon AI、ChatGPT</li>
+<li>Before
+顯示標題：<code>VOL.001｜AI 大小事掌握新趨勢：Apple 補上 Siri AI、Amazon 繼續燒錢、ChatGPT 想變成超級入口</code></li>
+<li>Before SEO
+Title：<code>01期｜本週 AI 大小事：Apple 補上 Siri AI，Amazon 繼續燒錢，ChatGPT 想變成超級入口</code></li>
+<li>After
+顯示標題／H1：<code>本週 AI：Siri AI、Amazon 算力與 ChatGPT 入口戰</code></li>
+<li>After SEO
+Title：<code>本週 AI 新聞：Siri、Amazon 算力與 ChatGPT 入口</code></li>
+<li>Before
+Description：<code>上週 AI 焦點：Apple Siri AI 變身手機入口、Amazon 砸 175 億強化基建、ChatGPT 挑戰超級應用。AI 已進化為深度融入工作流程的「入口」與「基建」，掌握這場關鍵競爭新格局。</code></li>
+<li>After
+Description：<code>整理本週 Siri AI 與 Apple Intelligence、Amazon AI 基建投資，以及 ChatGPT 從聊天工具走向工作入口的三項產業動態。</code></li>
+<li>首段
+After：將第一句改為：<code>本週 AI 新聞從系統入口、算力基建與工作平台三個角度，看 AI 如何融入日常工具。</code></li>
+<li>內鏈：
+<ul>
+<li>Siri 段：<code>Siri AI 與 Apple Intelligence</code> →
+<code>/articles/apple-intelligence-siri-ai</code></li>
+<li>ChatGPT 工作入口段：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+<li>文末：<code>更多 AI 產業動態</code> → <code>/ai-news</code></li>
+</ul></li>
+</ul>
+<h3
+id="apple-intelligence-siri-ai">17｜<code>apple-intelligence-siri-ai</code></h3>
+<p><strong>定位：需微調（Tier 3 產品文）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Before「到底想改變什麼」太文青、意圖模糊。</strong></li>
+<li><strong>After 用「是什麼／功能與定位」：</strong> 對齊資訊型搜尋；把
+Apple Intelligence 置前（系統層級概念），Siri AI 當 secondary。</li>
+<li><strong>首段先區分兩個名詞：</strong>
+讀者最大困惑就是兩者差異——先解惑再談體驗。</li>
+<li><strong>內鏈週報當背景、Agent 當概念對照：</strong> 產品 ↔︎ 時事 ↔︎
+抽象概念，形成閱讀路徑。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：Apple Intelligence</li>
+<li>Secondary：Siri AI、系統級 AI</li>
+<li>Before 顯示標題／SEO
+Title：<code>Apple 推出的 Siri AI 和 Apple Intelligence 到底想改變什麼？</code></li>
+<li>After
+顯示標題／H1：<code>Apple Intelligence 與 Siri AI 是什麼？功能與定位解析</code></li>
+<li>After SEO
+Title：<code>Apple Intelligence 與 Siri AI：功能與定位解析</code></li>
+<li>Before
+Description：<code>Apple Siri AI 與 Apple Intelligence 將 AI 化為系統底層，融入日常 App，不再是單一工具，而是你的自動化幫手。看 Apple 如何透過整合，重新定義你的 AI 使用體驗。</code></li>
+<li>After
+Description：<code>Apple Intelligence 與 Siri AI 有何不同？整理系統級 AI、App 整合與情境理解能力，說明 Apple 想如何改變日常操作體驗。</code></li>
+<li>首段
+After：在第一段後新增：<code>本文會先區分 Apple Intelligence 與 Siri AI 的定位，再說明它們如何透過系統與 App 整合工作。</code></li>
+<li>內鏈：
+<ul>
+<li>產品發布背景：<code>本週 AI：Siri 與 ChatGPT 入口戰</code> →
+<code>/articles/ai-news-0608</code></li>
+<li>「自動化幫手」段：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+</ul></li>
+</ul>
+<h3
+id="what-is-claude-cowork">18｜<code>what-is-claude-cowork</code></h3>
+<p><strong>定位：需改（Tier 3 產品主力頁）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Before 標題過長且像導讀文案：</strong> 主詞「Claude
+Cowork」被前後修飾淹沒。</li>
+<li><strong>After 經典「是什麼＋適用／導入」：</strong> 產品 pillar
+標準結構，利於長期累積。</li>
+<li><strong>首段直接定義產品：</strong> 定義句前置，和 LLM／Agent
+教學頁同一紀律。</li>
+<li><strong>內鏈流程／導入／Copilot：</strong> 產品 → 通用方法 →
+競品，方便決策，也分散互連權重。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：Claude Cowork</li>
+<li>Secondary：Claude Cowork 適用工作、Agentic AI</li>
+<li>Before 顯示標題／SEO
+Title：<code>Claude Cowork 讓企業 AI 從聊天框走向工作系統，什麼樣的工作適合給 Claude Cowork 做？</code></li>
+<li>After
+顯示標題／H1：<code>Claude Cowork 是什麼？適用工作與導入條件</code></li>
+<li>After SEO
+Title：<code>Claude Cowork 是什麼？功能、適用工作與導入條件</code></li>
+<li>Before
+Description：<code>Claude Cowork 產品指南的重點，不只是推出一個新 AI 工具，而是把 AI 從聊天框推向企業工作系統。這篇導讀整理它對知識工作者、團隊流程與企業導入 AI 的意義。</code></li>
+<li>After
+Description：<code>Claude Cowork 是什麼？比較它與 Claude Chat、Claude Code 的差異，並整理適合交給 Cowork 的任務、工作流程與企業導入條件。</code></li>
+<li>首段
+After：將首句改為：<code>Claude Cowork 是 Anthropic 面向多步驟工作任務的 Agentic AI 產品，目標是跨檔案與應用程式完成具體成果。</code></li>
+<li>內鏈：
+<ul>
+<li>「工作流程」段：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+<li>「企業導入」段：<code>企業導入 AI Agent 指南</code> →
+<code>/articles/enterprise-ai-agent-guide</code></li>
+<li>產品比較段：<code>Copilot Cowork 比較</code> →
+<code>/articles/microsoft-copilot-cowork</code></li>
+</ul></li>
+</ul>
+<h3 id="microsoft-ai-system">19｜<code>microsoft-ai-system</code></h3>
+<p><strong>定位：需微調（Tier 3 產品／產業文）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>「AI 軍團」比喻傳播強但搜尋弱：</strong> 改成「7 款 AI
+模型／MAI／企業布局」對齊可搜實體詞。</li>
+<li><strong>Description 刪「未來….」截斷：</strong>
+這是明顯的編輯未完成，會傷害點擊與信任。</li>
+<li><strong>首段限制範圍：</strong>
+避免一篇模型新聞被寫成企業導入總論，搶
+<code>enterprise-ai-agent-guide</code>。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：Microsoft AI 模型</li>
+<li>Secondary：MAI 模型、Microsoft Foundry</li>
+<li>Before 顯示標題／SEO
+Title：<code>Microsoft 一口氣推出 7 款 AI 模型，微軟為什麼開始打造自己的 AI 軍團？</code></li>
+<li>After
+顯示標題／H1：<code>Microsoft 推出 7 款 AI 模型：MAI 模型與企業布局</code></li>
+<li>After SEO
+Title：<code>Microsoft 7 款 AI 模型：MAI 與企業生態布局</code></li>
+<li>Before
+Description：<code>微軟近期推出 7 款 AI 模型，涵蓋推理、影像與程式開發等多種應用，目的在強化企業生態系主導權。此舉顯示 AI 產業正從單一模型競爭，轉向更實際的企業部署與基礎設施整合。未來....</code></li>
+<li>After
+Description：<code>整理 Microsoft 7 款 MAI 模型的推理、影像、語音與開發能力，並分析微軟如何透過 Foundry 強化企業部署與生態系主導權。</code></li>
+<li>首段
+After：在第一段後新增：<code>本文聚焦 MAI 模型組合與企業部署意義，不把單次產品發布延伸成通用 AI Agent 教學。</code></li>
+<li>內鏈：
+<ul>
+<li>「企業工作系統」段：<code>Copilot Cowork</code> →
+<code>/articles/microsoft-copilot-cowork</code></li>
+<li>「企業部署」段：<code>企業導入 AI Agent 指南</code> →
+<code>/articles/enterprise-ai-agent-guide</code></li>
+</ul></li>
+</ul>
+<h3 id="openai-codex-update">20｜<code>openai-codex-update</code></h3>
+<p><strong>定位：需微調（Tier 3 產品主力頁）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>保留 Codex 產品主詞，弱化「AI coding
+agent」當唯一賣點：</strong> 後者太泛，易與通用 Agent 文重疊。</li>
+<li><strong>標題改「是什麼／從 Coding Agent 到團隊工作台」：</strong>
+同時覆蓋定義與更新敘事。</li>
+<li><strong>首段聲明不搶「AI Agent 工具」泛用詞：</strong> 缺口文「AI
+Agent 工具」未來會另建；本頁先守產品邊界。</li>
+<li><strong>內鏈 Tool Use／流程／HITL：</strong> Codex
+本質是工具編排＋審核，概念互鏈合理。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：OpenAI Codex</li>
+<li>Secondary：AI coding agent、Codex plugins</li>
+<li>Before 顯示標題／SEO
+Title：<code>OpenAI Codex 如何讓 AI coding agent 從工程師工具變成團隊工作台</code></li>
+<li>After
+顯示標題／H1：<code>OpenAI Codex 是什麼？從 Coding Agent 到團隊工作台</code></li>
+<li>After SEO
+Title：<code>OpenAI Codex 是什麼？Coding Agent 與團隊工作台</code></li>
+<li>Before
+Description：<code>OpenAI 發布 Codex for every role, tool, and workflow，重點不只是讓 AI 寫程式，而是透過插件 Codex plugins、Sites 與 annotations，把 Codex 從工程師工具推向更多團隊的工作台。</code></li>
+<li>After
+Description：<code>OpenAI Codex 是什麼？整理 Codex plugins、Sites 與 annotations，說明 Coding Agent 如何從工程師工具走向跨職能團隊工作台。</code></li>
+<li>首段
+After：在第一段後新增：<code>本文以 Codex 產品功能為主，不承接「AI Agent 工具」這個泛用核心詞。</code></li>
+<li>內鏈：
+<ul>
+<li>「呼叫工具／Plugins」段：<code>Tool Use 是什麼</code> →
+<code>/articles/what-is-ai-tool-use</code></li>
+<li>「工作流程」段：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+<li>「審核流程」段：<code>Human in the loop</code> →
+<code>/articles/human-in-the-loop-ai-agent</code></li>
+</ul></li>
+</ul>
+<h3 id="ai-native-startup">21｜<code>ai-native-startup</code></h3>
+<p><strong>定位：需改（Tier 3 趨勢文，標題過長）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Before 標題過長且多主詞：</strong> 「AI 創業」「Claude
+官方」「AI-Native Startup」「瓶頸不是技術」——搜尋引擎難以判斷主題。</li>
+<li><strong>After 單一主詞 AI-Native Startup＋四階段：</strong>
+清晰、可記、可排長期。</li>
+<li><strong>首段給定義：</strong>
+很多讀者連名詞都不熟；先定義再談瓶頸。</li>
+<li><strong>不把「AI 商業應用」當 Primary：</strong>
+那是首頁／產業叢集詞，避免新創文搶站級主詞。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：AI-Native Startup</li>
+<li>Secondary：AI 原生新創、AI 創業</li>
+<li>Before 顯示標題／SEO
+Title：<code>AI 創業正夯，Claude 官方告訴你 AI 原生新創 AI-Native Startup 真正的瓶頸不是技術</code></li>
+<li>After
+顯示標題／H1：<code>AI-Native Startup 是什麼？AI 原生新創的 4 個階段</code></li>
+<li>After SEO
+Title：<code>AI-Native Startup：AI 原生新創的 4 個成長階段</code></li>
+<li>Before
+Description：<code>Anthropic 的 The Founder's Playbook 不只是在介紹 Claude 工具，而是在提醒創業者：當 AI 讓建構變便宜，真正稀缺的會變成判斷力、驗證能力與系統設計能力。</code></li>
+<li>After
+Description：<code>AI-Native Startup 是什麼？依 Anthropic 創業手冊整理點子、MVP、上線與規模化四階段，以及 AI 原生新創常見的驗證與治理風險。</code></li>
+<li>首段
+After：將第一句改為：<code>AI-Native Startup（AI 原生新創）是把 AI 能力納入產品、營運與組織設計的新創公司，而不只是使用 AI 工具。</code></li>
+<li>內鏈：
+<ul>
+<li>「驗證與指標」段：<code>企業 AI 導入 ROI</code> →
+<code>/articles/ai-roi-challenge</code></li>
+<li>「營運流程」段：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+<li>「Claude 工具」段：<code>Claude Cowork</code> →
+<code>/articles/what-is-claude-cowork</code></li>
+</ul></li>
+</ul>
+<h3 id="what-is-context">22｜<code>what-is-context</code></h3>
+<p><strong>定位：需微調（Tier 2 主力頁）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>Before 標題像經驗談：</strong>
+「有時懂你有時失憶」生動，但主詞「Context／上下文」不夠前置。</li>
+<li><strong>After 明確「AI 上下文是什麼＋與記憶差異」：</strong>
+這正是讀者最大混淆點，也是高價值 secondary。</li>
+<li><strong>首段定義前置：</strong>
+與其他「是什麼」系列同一模板，網站教學文風格一致。</li>
+<li><strong>內鏈 LLM／Tool Use／Agent：</strong> Context
+是橫切能力，連三個相關概念頁可強化新手必修叢集。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：AI 上下文是什麼</li>
+<li>Secondary：Context 是什麼、AI 記憶</li>
+<li>Before 顯示標題／SEO
+Title：<code>Context 是什麼？AI 有時懂你，有時又像失憶，可能是你的上下文不夠清楚</code></li>
+<li>After
+顯示標題／H1：<code>AI 上下文 Context 是什麼？它和記憶有何不同</code></li>
+<li>After SEO
+Title：<code>AI 上下文是什麼？Context 與記憶的差異</code></li>
+<li>Before
+Description：<code>Context 是什麼？這篇用 AI 新手也能懂的方式，帶你看懂 AI 為什麼有時候像記得你、有時候又像失憶，並理解上下文在 AI 回答品質裡扮演的角色。</code></li>
+<li>After
+Description：<code>AI 上下文是什麼？說明 Context 與長期記憶的差異、上下文如何影響模型回答，以及提供背景資料時應避免太少或太亂。</code></li>
+<li>首段
+After：將定義提前為首句：<code>AI 上下文（Context）是模型在當次任務中看得到、用得到的背景資料、指令與限制條件。</code></li>
+<li>內鏈：
+<ul>
+<li>「模型如何回答」段：<code>LLM 是什麼</code> →
+<code>/articles/what-is-llm</code></li>
+<li>「工具讀取資料」段：<code>Tool Use 是什麼</code> →
+<code>/articles/what-is-ai-tool-use</code></li>
+<li>「多步驟任務」段：<code>AI Agent 是什麼</code> →
+<code>/articles/what-is-ai-agent</code></li>
+</ul></li>
+</ul>
+<h3 id="what-is-ai-agent">23｜<code>what-is-ai-agent</code></h3>
+<p><strong>定位：需微調（Tier 1 唯一主力頁：AI Agent
+是什麼）</strong></p>
+<details>
+<summary>
+<strong>為什麼這樣改（點開學習）</strong>
+</summary>
+<ul>
+<li><strong>這是全站最重要的定義頁（Tier 1 #1）。</strong>
+幾乎所有產品／週報／導入文都應能連回來。</li>
+<li><strong>標題補「與 ChatGPT 的差異」：</strong> 「AI Agent vs
+ChatGPT」是高價值比較意圖；在定義頁用
+secondary／標題覆蓋，比另開弱頁或讓產品文搶詞更穩（至少在缺口比較文上線前）。</li>
+<li><strong>Description 涵蓋定義＋差異＋應用＋導入觀念：</strong>
+一頁可吃多意圖，但仍以「是什麼」為主。</li>
+<li><strong>首段第一句就是定義：</strong>
+定義頁黃金法則——別先說故事太久。</li>
+<li><strong>首段聲明導入／流程另有專文：</strong> 主動分流，保護另外兩篇
+Tier 1。</li>
+<li><strong>內鏈四件套：</strong> 流程、導入、Tool Use、HITL——這就是
+Agent 主題叢集的骨架。</li>
+</ul>
+</details>
+<ul>
+<li>Primary：AI Agent 是什麼</li>
+<li>Secondary：AI Agent vs ChatGPT、AI Agent 應用</li>
+<li>Before 顯示標題／SEO
+Title：<code>AI Agent 是什麼？從聊天機器人到會做事的 AI 助手</code></li>
+<li>After
+顯示標題／H1：<code>AI Agent 是什麼？與 ChatGPT 的差異、原理與應用</code></li>
+<li>After SEO
+Title：<code>AI Agent 是什麼？與 ChatGPT 差異及應用指南</code></li>
+<li>Before
+Description：<code>AI Agent 是什麼？這篇用 AI 新手也能懂的方式，帶你看懂 AI Agent 和聊天機器人的差別，以及它如何在工作流程裡幫你規劃、使用工具、完成任務。</code></li>
+<li>After
+Description：<code>AI Agent 是什麼？比較 AI Agent 與 ChatGPT、聊天機器人的差異，並說明任務規劃、工具使用、常見應用及企業導入前的基本觀念。</code></li>
+<li>首段
+After：在第一段最前新增：<code>AI Agent 是能為了目標規劃步驟、使用工具並持續推進任務的 AI 系統，不只是回答問題的聊天機器人。</code></li>
+<li>內鏈：
+<ul>
+<li>「工作流程 Agent」段：<code>AI Agent 工作流程</code> →
+<code>/articles/ai-agent-enterprise-workflow</code></li>
+<li>「企業導入」段：<code>企業導入 AI Agent 指南</code> →
+<code>/articles/enterprise-ai-agent-guide</code></li>
+<li>「使用工具」段：<code>Tool Use 是什麼</code> →
+<code>/articles/what-is-ai-tool-use</code></li>
+<li>「人工審核」段：<code>Human in the loop</code> →
+<code>/articles/human-in-the-loop-ai-agent</code></li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="內鏈執行總表">3. 內鏈執行總表</h2>
+<h3 id="核心入口應收到的內鏈">核心入口應收到的內鏈</h3>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 37%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>目標文章</th>
+<th>建議來源數</th>
+<th>主要來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what-is-ai-agent</code></td>
+<td>10+</td>
+<td>Agent、產品、週報與基礎概念文</td>
+</tr>
+<tr>
+<td><code>enterprise-ai-agent-guide</code></td>
+<td>6+</td>
+<td>工作流程、ROI、Cowork、Microsoft 文</td>
+</tr>
+<tr>
+<td><code>ai-agent-enterprise-workflow</code></td>
+<td>10+</td>
+<td>Agent 定義、Tool Use、產品與企業文</td>
+</tr>
+<tr>
+<td><code>human-in-the-loop-ai-agent</code></td>
+<td>7+</td>
+<td>導入、Tool Use、Codex、風險新聞</td>
+</tr>
+<tr>
+<td><code>what-is-ai-tool-use</code></td>
+<td>6+</td>
+<td>Agent、LLM、Context、Codex</td>
+</tr>
+<tr>
+<td><code>ai-roi-challenge</code></td>
+<td>4+</td>
+<td>企業導入、週報、AI-Native Startup</td>
+</tr>
+</tbody>
+</table>
+<h3 id="內鏈實作規則">內鏈實作規則</h3>
+<ol type="1">
+<li>同一目標在同一篇文章最多連一次；現有
+<code>enterprise-ai-agent-guide</code> 重複連到 workflow
+的情況需去重。</li>
+<li>Anchor 使用自然語句，不用每次完全相同。</li>
+<li>優先放在首次出現概念的正文，不把所有連結堆在文末。</li>
+<li>週報只連向深度文章與
+<code>/ai-news</code>，不讓週報承接常青主詞。</li>
+<li>新缺口文（AI Agent 工具、應用案例、vs
+ChatGPT）尚未上線前，不建立空連結；上線後再補第二輪內鏈。</li>
+</ol>
+<h2 id="本文件刻意未包含的變更">4. 本文件刻意未包含的變更</h2>
+<p>以下應另開規格，不與本次 23 篇文章混在一起：</p>
+<ul>
+<li>首頁、<code>/ai-news</code>、<code>/courses</code>、<code>/solutions</code>、<code>/about</code>
+的前台文案。</li>
+<li>尚未存在的缺口文章全文與 URL。</li>
+<li>品牌字串統一、favicon／manifest、舊圖片壓縮。</li>
+<li>分類 slug 小寫化。</li>
+<li>文章版面、元件或視覺樣式調整。</li>
+</ul>
+<h2 id="建議審核與上線順序">5. 建議審核與上線順序</h2>
+<ol type="1">
+<li><strong>第一批：8 篇主力常青文</strong><br />
+<code>what-is-ai-agent</code>、<code>enterprise-ai-agent-guide</code>、<code>ai-agent-enterprise-workflow</code>、<code>human-in-the-loop-ai-agent</code>、<code>what-is-ai-tool-use</code>、<code>what-is-llm</code>、<code>what-is-context</code>、<code>ai-roi-challenge</code></li>
+<li><strong>第二批：10 篇產品／趨勢文</strong><br />
+GPT-5.6、Claude、Microsoft、Apple、Codex、AI-Native Startup 等。</li>
+<li><strong>第三批：5 篇週報</strong><br />
+只縮標題、整理 Description、補深度內鏈。</li>
+<li>每批上線前先匯出 CMS 備份；上線後抽查
+title、H1、canonical、description 與內鏈。</li>
+</ol>
+<h2 id="實作前需由你確認的兩個選項">6. 實作前需由你確認的兩個選項</h2>
+<ol type="1">
+<li><strong>顯示標題是否一併改？</strong><br />
+建議：是。這會改文章頁 H1 與列表卡片；若選否，就只改
+<code>seoTitle</code>／<code>seoDescription</code>／首段／內鏈。</li>
+<li><strong>週報系列格式是否統一？</strong><br />
+建議：統一成「本週 AI：三個主題」，VOL 編號保留在內文或標籤，不放 SEO
+Title。</li>
+</ol>
+<p>除上述兩項外，沒有阻塞性疑問；逐篇修改內容與內鏈位置已可依本文件直接執行。</p>
+<h2 id="給學習者的自我檢查清單">7. 給學習者的自我檢查清單</h2>
+<p>之後你自己寫新文章或改標題時，可依序問：</p>
+<ol type="1">
+<li><strong>這頁的唯一 Primary 是什麼？</strong>
+能否用一句話寫成「搜尋者的問題」？</li>
+<li><strong>站內是否已有另一頁在回答同一問題？</strong> 有 →
+改寫或合併，不要互搶。</li>
+<li><strong>標題前 20 字是否已含主詞？</strong>
+手機截斷後還看不看得懂？</li>
+<li><strong>SEO Title ≤55 字？Description
+單行、含主詞與利益？</strong></li>
+<li><strong>首段 100 字內是否出現主詞並說明本文範圍？</strong></li>
+<li><strong>至少 2 條內鏈：一條連同叢集
+pillar，一條連下一步行動（導入／方案／相關產品）？</strong></li>
+<li><strong>若是週報／單次事件：是否避免寫成常青定義標題？</strong></li>
+</ol>
+<hr />
+<p><em>文件產生：2026-07-14</em><br />
+<em>同日補強：學習導讀＋逐篇「為什麼這樣改」</em></p>
+</body>
+</html>
