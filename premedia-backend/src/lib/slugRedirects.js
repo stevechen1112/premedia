@@ -43,14 +43,59 @@ export const VIDEO_SLUG_REDIRECTS = Object.freeze({
   'meta-facebook-AI-mode': 'meta-facebook-ai-mode',
   'openAI-preview-GPT-5.6-Sol': 'openai-preview-gpt-5.6-sol',
   'samsung-openAI-workflow': 'samsung-openai-workflow',
+  // 2026-07-29 follow-up: remaining lowercase vedio typos still live in production
+  'cars-24-with-ai-agent-vedio': 'cars-24-with-ai-agent-video',
+  'meta-muse-image-ai-vedio': 'meta-muse-image-ai-video',
+  'nvidia-physical-ai-vedio': 'nvidia-physical-ai-video',
+  'open-ai-gpt-live-vedio': 'open-ai-gpt-live-video',
+  'sap-prior-labs-vedio': 'sap-prior-labs-video',
+});
+
+/** @type {Record<string, string>} oldSlug → newSlug */
+export const CATEGORY_SLUG_REDIRECTS = Object.freeze({
+  'easy-to-AI': 'easy-to-ai',
+  'AI-for-industry': 'ai-for-industry',
+});
+
+/**
+ * Seed/demo or removed content still seen in GSC as 404.
+ * Values are absolute site paths (may cross article ↔ video).
+ */
+export const RETIRED_ARTICLE_REDIRECTS = Object.freeze({
+  'ai-transforms-enterprise-2025': '/articles/enterprise-ai-agent-guide',
+});
+
+export const RETIRED_VIDEO_REDIRECTS = Object.freeze({
+  'ai-automation-zapier-gpt': '/articles/ai-agent-enterprise-workflow',
+  'taiwan-ai-startup-ecosystem': '/articles/ai-native-startup',
 });
 
 export function getArticleSlugRedirect(slug) {
-  return ARTICLE_SLUG_REDIRECTS[slug] || null;
+  if (ARTICLE_SLUG_REDIRECTS[slug]) return ARTICLE_SLUG_REDIRECTS[slug];
+  const next = toCanonicalSlug(slug);
+  return next && next !== slug ? next : null;
 }
 
 export function getVideoSlugRedirect(slug) {
-  return VIDEO_SLUG_REDIRECTS[slug] || null;
+  if (VIDEO_SLUG_REDIRECTS[slug]) return VIDEO_SLUG_REDIRECTS[slug];
+  const next = toCanonicalSlug(slug);
+  return next && next !== slug ? next : null;
+}
+
+export function getCategorySlugRedirect(slug) {
+  if (CATEGORY_SLUG_REDIRECTS[slug]) return CATEGORY_SLUG_REDIRECTS[slug];
+  const next = toCanonicalSlug(slug);
+  return next && next !== slug ? next : null;
+}
+
+/** @returns {string|null} absolute path like /articles/... */
+export function getRetiredArticleRedirect(slug) {
+  return RETIRED_ARTICLE_REDIRECTS[slug] || null;
+}
+
+/** @returns {string|null} absolute path like /articles/... or /videos/... */
+export function getRetiredVideoRedirect(slug) {
+  return RETIRED_VIDEO_REDIRECTS[slug] || null;
 }
 
 /** Build redirects from current DB rows (used by migrate script). */

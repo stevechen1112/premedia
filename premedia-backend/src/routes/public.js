@@ -9,7 +9,13 @@ import {
 import { getAboutContent } from '../lib/about.js';
 import { getAdBanner } from '../lib/adBanner.js';
 import { getSiteContent } from '../lib/siteContent.js';
-import { getArticleSlugRedirect, getVideoSlugRedirect } from '../lib/slugRedirects.js';
+import {
+  getArticleSlugRedirect,
+  getCategorySlugRedirect,
+  getRetiredArticleRedirect,
+  getRetiredVideoRedirect,
+  getVideoSlugRedirect,
+} from '../lib/slugRedirects.js';
 
 const published = { status: 'published' };
 
@@ -41,7 +47,8 @@ export async function publicRoutes(fastify) {
 
     const where = { ...published };
     if (category) {
-      where.category = { slug: category };
+      const resolvedCategory = getCategorySlugRedirect(category) || category;
+      where.category = { slug: resolvedCategory };
     }
 
     const [articles, total] = await Promise.all([
@@ -80,6 +87,9 @@ export async function publicRoutes(fastify) {
       if (target) return reply.redirect(`/api/v1/articles/${redirected}`, 301);
     }
 
+    const retired = getRetiredArticleRedirect(request.params.slug);
+    if (retired) return reply.redirect(retired, 301);
+
     return reply.code(404).send({ error: 'Article not found' });
   });
 
@@ -108,6 +118,9 @@ export async function publicRoutes(fastify) {
       });
       if (target) return reply.redirect(`/api/v1/videos/${redirected}`, 301);
     }
+
+    const retired = getRetiredVideoRedirect(request.params.slug);
+    if (retired) return reply.redirect(retired, 301);
 
     return reply.code(404).send({ error: 'Video not found' });
   });

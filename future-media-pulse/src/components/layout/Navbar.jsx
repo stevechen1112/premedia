@@ -88,7 +88,7 @@ export default function Navbar() {
               </Link>
             )
           )}
-          <ConsultationButton className="bg-[#E85D2C] hover:bg-[#1B2A5E] text-white rounded-none px-6 font-bold text-sm" />
+          <ConsultationButton source="header-consult" className="bg-[#E85D2C] hover:bg-[#1B2A5E] text-white rounded-none px-6 font-bold text-sm" />
         </nav>
 
         <button
@@ -151,7 +151,7 @@ export default function Navbar() {
                   </Button>
                 </Link>
               )}
-              <ConsultationButton className="w-full bg-[#E85D2C] hover:bg-[#1B2A5E] text-white rounded-none font-bold" />
+              <ConsultationButton source="header-consult" className="w-full bg-[#E85D2C] hover:bg-[#1B2A5E] text-white rounded-none font-bold" />
             </div>
           </nav>
         </div>

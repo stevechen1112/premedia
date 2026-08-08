@@ -34,7 +34,7 @@ export default function VideoCard({ video }) {
             <Eye className="w-3.5 h-3.5" />
             {video.views.toLocaleString()}
           </span>
-          <span>{video.publishedAt}</span>
+          <span>{video.displayPublishedAt || video.publishedAt}</span>
         </div>
       </div>
     </Link>

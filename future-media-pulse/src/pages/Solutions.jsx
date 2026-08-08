@@ -47,6 +47,7 @@ function SolutionDetail({ solution, page, brand }) {
             ))}
           </div>
           <ConsultationButton
+            source="solution-consult"
             className="bg-[#E85D2C] hover:bg-[#1B2A5E] text-white rounded-none px-8 py-5 font-bold"
           />
         </div>

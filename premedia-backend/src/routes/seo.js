@@ -28,12 +28,18 @@ function toIsoDate(value) {
 
 export async function seoRoutes(fastify) {
   fastify.get('/robots.txt', async (_request, reply) => {
+    // Do not blanket-disallow /api/: Googlebot JS rendering must fetch
+    // public content APIs (/api/v1/articles, /videos, …). Blocking them
+    // makes the SPA render a 404 + noindex and rejects indexing.
     const body = [
       'User-agent: *',
       'Allow: /',
       'Disallow: /admin',
       'Disallow: /admin/',
-      'Disallow: /api/',
+      'Disallow: /api/v1/admin',
+      'Disallow: /api/v1/admin/',
+      'Disallow: /api/v1/auth',
+      'Disallow: /api/v1/auth/',
       'Disallow: /login',
       'Disallow: /register',
       '',

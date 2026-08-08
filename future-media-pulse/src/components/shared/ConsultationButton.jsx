@@ -16,7 +16,7 @@ import { toast } from "@/components/ui/use-toast";
 import { useSiteContent } from "@/hooks/useContent";
 import { DEFAULT_SITE_CONTENT } from "@/lib/siteContent";
 
-export default function ConsultationButton({ className, children }) {
+export default function ConsultationButton({ className, children, source = "general-consult" }) {
   const { data: sc = DEFAULT_SITE_CONTENT } = useSiteContent();
   const consultLabel = sc.navigation.consult;
   const [open, setOpen] = useState(false);
@@ -27,7 +27,7 @@ export default function ConsultationButton({ className, children }) {
     e.preventDefault();
     setLoading(true);
     try {
-      await api.submitConsultation(form);
+      await api.submitConsultation({ ...form, source });
       toast({ title: "已收到您的諮詢", description: "我們將盡快與您聯繫。" });
       setForm({ name: "", email: "", phone: "", message: "" });
       setOpen(false);

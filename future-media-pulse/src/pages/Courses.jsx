@@ -132,6 +132,7 @@ export default function Courses() {
                 {page.servicesDescription}
               </p>
               <ConsultationButton
+                source="courses-service"
                 className="bg-[#E85D2C] hover:bg-[#1B2A5E] text-white rounded-none px-8 py-5 font-bold text-sm"
               />
             </div>

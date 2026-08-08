@@ -27,7 +27,7 @@ export default function Home() {
           {/* Sidebar */}
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-24">
-              <Sidebar />
+              <Sidebar showPromo={false} />
             </div>
           </div>
         </div>

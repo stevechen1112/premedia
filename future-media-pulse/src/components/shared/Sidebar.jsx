@@ -7,7 +7,7 @@ import { DEFAULT_SITE_CONTENT } from "@/lib/siteContent";
 import { api } from "@/api/client";
 import { toast } from "@/components/ui/use-toast";
 
-export default function Sidebar() {
+export default function Sidebar({ showPromo = true }) {
   const { data: articles = [] } = useArticles();
   const { data: sc = DEFAULT_SITE_CONTENT } = useSiteContent();
   const sidebar = sc.sidebar;
@@ -66,7 +66,7 @@ export default function Sidebar() {
               to={`/articles/${item.slug}`}
               className="group flex gap-3 pb-4 border-b border-gray-100 last:border-0"
             >
-              <div className="w-20 h-16 flex-shrink-0 overflow-hidden bg-[#F5F7FA]">
+              <div className="w-24 aspect-[16/9] flex-shrink-0 overflow-hidden bg-[#F5F7FA]">
                 <img
                   src={item.coverImage}
                   alt={item.title}
@@ -90,21 +90,23 @@ export default function Sidebar() {
         </div>
       </div>
 
-      <div className="bg-[#F5F7FA] p-6 border border-gray-100">
-        <span className="text-[10px] font-bold text-[#E85D2C] tracking-widest uppercase">
-          {sidebar.promoLabel}
-        </span>
-        <h3 className="text-lg font-bold text-[#1B2A5E] mt-2 mb-3">{sidebar.promoTitle}</h3>
-        <p className="text-sm text-gray-500 mb-4 leading-relaxed">
-          {sidebar.promoDescription}
-        </p>
-        <Link
-          to={sidebar.promoHref}
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#E85D2C] hover:text-[#1B2A5E] transition-colors"
-        >
-          {sidebar.promoLinkText} <ArrowRight className="w-4 h-4" />
-        </Link>
-      </div>
+      {showPromo && (
+        <div className="bg-[#F5F7FA] p-6 border border-gray-100">
+          <span className="text-[10px] font-bold text-[#E85D2C] tracking-widest uppercase">
+            {sidebar.promoLabel}
+          </span>
+          <h3 className="text-lg font-bold text-[#1B2A5E] mt-2 mb-3">{sidebar.promoTitle}</h3>
+          <p className="text-sm text-gray-500 mb-4 leading-relaxed">
+            {sidebar.promoDescription}
+          </p>
+          <Link
+            to={sidebar.promoHref}
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#E85D2C] hover:text-[#1B2A5E] transition-colors"
+          >
+            {sidebar.promoLinkText} <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      )}
     </aside>
   );
 }

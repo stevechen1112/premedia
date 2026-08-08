@@ -7,7 +7,13 @@ import {
   renderCategoryOg,
   renderSolutionOg,
 } from '../lib/ogMeta.js';
-import { getArticleSlugRedirect, getVideoSlugRedirect } from '../lib/slugRedirects.js';
+import {
+  getArticleSlugRedirect,
+  getCategorySlugRedirect,
+  getRetiredArticleRedirect,
+  getRetiredVideoRedirect,
+  getVideoSlugRedirect,
+} from '../lib/slugRedirects.js';
 
 /** Always prefer canonical site host (avoid www duplication in meta). */
 function canonicalUrl(pathname) {
@@ -29,8 +35,14 @@ export async function ogRoutes(fastify) {
   fastify.get('/og/ai-news/:categorySlug', async (request, reply) => {
     const { categorySlug } = request.params;
     const html = await renderCategoryOg(categorySlug, canonicalUrl(`/ai-news/${categorySlug}`));
-    if (!html) return reply.code(404).send({ error: 'Category not found' });
-    return reply.type('text/html; charset=utf-8').send(html);
+    if (html) return reply.type('text/html; charset=utf-8').send(html);
+
+    const redirected = getCategorySlugRedirect(categorySlug);
+    if (redirected) {
+      const targetHtml = await renderCategoryOg(redirected, canonicalUrl(`/ai-news/${redirected}`));
+      if (targetHtml) return reply.redirect(`/ai-news/${redirected}`, 301);
+    }
+    return reply.code(404).send({ error: 'Category not found' });
   });
 
   fastify.get('/og/articles', async (_request, reply) => {
@@ -49,6 +61,10 @@ export async function ogRoutes(fastify) {
       const targetHtml = await renderArticleOg(redirected, canonicalUrl(`/articles/${redirected}`));
       if (targetHtml) return reply.redirect(`/articles/${redirected}`, 301);
     }
+
+    const retired = getRetiredArticleRedirect(slug);
+    if (retired) return reply.redirect(retired, 301);
+
     return reply.code(404).send({ error: 'Article not found' });
   });
 
@@ -67,6 +83,10 @@ export async function ogRoutes(fastify) {
       const targetHtml = await renderVideoOg(redirected, canonicalUrl(`/videos/${redirected}`));
       if (targetHtml) return reply.redirect(`/videos/${redirected}`, 301);
     }
+
+    const retired = getRetiredVideoRedirect(slug);
+    if (retired) return reply.redirect(retired, 301);
+
     return reply.code(404).send({ error: 'Video not found' });
   });
 

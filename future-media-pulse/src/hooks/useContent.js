@@ -2,6 +2,18 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '@/api/client';
 import { DEFAULT_SITE_CONTENT } from '@/lib/siteContent';
 
+function getVideoFrontendSortDate(video) {
+  return video.displayPublishedAt || video.publishedAt || '';
+}
+
+function sortVideosForFrontend(videos) {
+  return [...videos].sort((a, b) => {
+    const dateCompare = getVideoFrontendSortDate(b).localeCompare(getVideoFrontendSortDate(a));
+    if (dateCompare !== 0) return dateCompare;
+    return new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0);
+  });
+}
+
 export function useCategories() {
   return useQuery({
     queryKey: ['categories'],
@@ -39,7 +51,7 @@ export function useVideos() {
     queryKey: ['videos'],
     queryFn: async () => {
       const res = await api.getVideos();
-      return res.data;
+      return sortVideosForFrontend(res.data);
     },
   });
 }

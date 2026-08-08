@@ -76,7 +76,7 @@ function organizationLd() {
     '@type': 'Organization',
     name: BRAND_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/vite.svg`,
+    logo: `${SITE_URL}/icon-512.png`,
   };
 }
 
